@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IndieArc - Berita &amp; Komunitas Game Indie</title>
+  <title>Login - IndieArc</title>
   <link rel="stylesheet" href="Style.css">
 </head>
 <body>
@@ -11,114 +11,42 @@
   <header class="kepala-web">
     <div class="wadah baris-nav">
       <a href="Index.html" class="logo">Indie<span>Arc</span></a>
-      <button class="tombol-menu" id="btnMenu" aria-label="Buka Menu">&#9776;</button>
-      <nav class="menu-nav" id="menuNav">
-        <a href="Index.html" class="aktif">Berita</a>
-        <a href="TokoGame.html">Toko Game</a>
-        <a href="Event.html">Event &amp; Jam</a>
-        <a href="PasarAset.html">Pasar Aset</a>
-        <a href="DevHub.html" id="linkDevHub">Dev Hub</a>
-        <a href="HistoryPembelianUser.html">History</a>
+      <nav class="menu-nav">
+        <a href="Index.html">Beranda</a>
       </nav>
-      <div class="area-akun">
-        <button class="badge-mode" id="btnMode" title="Status Akun">Belum Login</button>
-        <a href="Login.html" class="tombol tombol-kecil tombol-sekunder" id="linkAuth">Login</a>
-      </div>
     </div>
   </header>
 
-  <main class="wadah">
-    <section class="hero-berita">
-      <article class="isi-hero">
-        <span class="label-kategori">Sorotan Developer</span>
-        <h1>Perjalanan Solo Developer Menggarap "Hollow Realm" Selama 18 Bulan</h1>
-        <p>Berawal dari prototipe kecil saat ikut Game Jam, game aksi-petualangan ini akhirnya tembus pasar global tanpa penerbit besar.</p>
-        <div class="info-meta">
-          <time datetime="2026-11-16">16 November 2026</time> &bull; Redaksi IndieArc
+  <main class="wadah wadah-auth">
+    <section class="kotak-auth">
+      <h1>Masuk ke IndieArc</h1>
+      <p class="teks-redup">Silakan masuk menggunakan akun yang terdaftar.</p>
+
+      <aside class="info-akun-demo">
+        <strong>Akun Bawaan:</strong>
+        <p>Developer: <code>IndieStudio_ID</code> &bull; Sandi: <code>dev123</code></p>
+        <p>User: <code>Budi_Gamer</code> &bull; Sandi: <code>user123</code></p>
+      </aside>
+
+      <form id="formLogin" class="form-auth">
+        <div class="grup-input">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Masukkan username" required>
         </div>
-        <div class="grup-aksi">
-          <button class="tombol tombol-utama" id="btnBukaBerita">Baca Artikel</button>
-          <button class="tombol tombol-sekunder" id="btnLikeBerita">&#9829; Suka (<span id="jumlahLike">42</span>)</button>
+
+        <div class="grup-input">
+          <label for="loginPassword">Kata Sandi</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan kata sandi" required>
         </div>
-      </article>
-    </section>
 
-    <section class="bagian">
-      <div class="judul-bagian">
-        <h2>Kabar Game Indie Global</h2>
-        <p>Info rilis dan tautan menuju halaman toko resmi pengembangnya.</p>
-      </div>
-
-      <div class="grid-kartu">
-        <article class="kartu">
-          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80" alt="Celeste Mountain">
-          <div class="isi-kartu">
-            <span class="tag-platform">Steam</span>
-            <h3>Celeste II: Summit Echoes</h3>
-            <p>Ekspansi baru dengan 40 level tambahan dan mode co-op lokal resmi diumumkan.</p>
-            <div class="bawah-kartu">
-              <span class="harga">Rp 165.000</span>
-              <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="tombol tombol-sekunder" onclick="alert('Membuka halaman Steam...')">Cek di Steam</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="kartu">
-          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80" alt="Dungeon Pixel">
-          <div class="isi-kartu">
-            <span class="tag-platform">itch.io</span>
-            <h3>Crypt of the Lantern</h3>
-            <p>Game roguelike buatan dua mahasiswa asal Bandung yang ramai dibahas di forum indie.</p>
-            <div class="bawah-kartu">
-              <span class="harga gratis">Gratis / Donasi</span>
-              <a href="https://itch.io" target="_blank" rel="noopener" class="tombol tombol-sekunder" onclick="alert('Membuka halaman itch.io...')">Buka itch.io</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="kartu">
-          <img src="img/SuperTuxKart.jpg" alt="Open Source Racer">
-          <div class="isi-kartu">
-            <span class="tag-platform">Open Source</span>
-            <h3>SuperTuxKart Remastered</h3>
-            <p>Pembaruan grafis baru untuk game balap open-source bebas iklan dan mikrotransaksi.</p>
-            <div class="bawah-kartu">
-              <span class="harga gratis">Gratis</span>
-              <a href="https://supertuxkart.net" target="_blank" rel="noopener" class="tombol tombol-sekunder" onclick="alert('Membuka situs resmi SuperTuxKart...')">Situs Resmi</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="bagian kotak-info" id="diskusi">
-      <h2>Diskusi Komunitas</h2>
-      <p class="teks-redup">Tulis komentar singkat tentang game indie favoritmu.</p>
-      <form class="form-komentar" id="formKomentar">
-        <input type="text" id="inputKomentar" placeholder="Tulis komentar..." required>
-        <button type="submit" class="tombol tombol-utama">Kirim</button>
+        <button type="submit" class="tombol tombol-utama tombol-penuh">Masuk</button>
       </form>
-      <div class="daftar-komentar" id="daftarKomentar">
-        <article class="item-komentar">
-          <strong>Rizky_Gamer:</strong> Ditunggu banget demo game lokal terbarunya bulan ini!
-        </article>
-        <article class="item-komentar">
-          <strong>StudioKecil_ID:</strong> Aset gratis di sini sangat membantu proyek tim kami.
-        </article>
-      </div>
+
+      <p class="catatan-bawah">
+        Belum punya akun? <a href="Register.html">Daftar di sini</a>
+      </p>
     </section>
   </main>
-
-  <dialog class="modal-dialog" id="modalBerita">
-    <article class="isi-modal">
-      <header class="atas-modal">
-        <h3>Kisah Dibalik "Hollow Realm"</h3>
-        <button class="tutup-modal" id="btnTutupBerita">&times;</button>
-      </header>
-      <p>Pengembang game ini memulai proyeknya memakai aset gratis berlisensi CC0 sebelum menggandeng ilustrator lokal. Lewat masukan pemain di forum dan uji coba versi demo, game ini berhasil mengumpulkan lebih dari 2.000 pemain aktif di minggu pertama rilis.</p>
-      <p>Saran untuk pemula: selesaikan mekanik inti terlebih dahulu dan rilis versi demo lebih awal untuk mendapat masukan pemain.</p>
-    </article>
-  </dialog>
 
   <footer class="kaki-web">
     <div class="wadah">
