@@ -4,12 +4,12 @@ const AKUN_BAWAAN = [
   { username: 'Budi_Gamer', password: 'user123', role: 'user', label: 'User' },
   { username: 'admin', password: 'admin123', role: 'developer', label: 'Developer' }
 ];
-// ya buat gabunguin akun bawaan sama akun baru yg pernah dibuat di halaman register
+
 function ambilDaftarAkun() {
   const akunTersimpan = JSON.parse(localStorage.getItem('indiearc_accounts')) || [];
-  return AKUN_BAWAAN.concat(akunTersimpan); 
+  return AKUN_BAWAAN.concat(akunTersimpan);
 }
-// buat ngebaca login
+
 function ambilSesi() {
   const defaultSesi = {
     username: 'Tamu',
@@ -19,12 +19,12 @@ function ambilSesi() {
   };
   return JSON.parse(localStorage.getItem('indiearc_sesi')) || defaultSesi;
 }
-// buat nyimpen data login 
+
 function simpanSesi(sesiBaru) {
   localStorage.setItem('indiearc_sesi', JSON.stringify(sesiBaru));
 }
 
-// perbarui tampilan navbar dan halaman sesuai akun yang login sebagai apa gitu coy
+// perbarui tampilan navbar dan halaman sesuai akun yang login
 function perbaruiTampilanAkun() {
   const sesi = ambilSesi();
   const btnMode = document.getElementById('btnMode');
@@ -51,7 +51,7 @@ function perbaruiTampilanAkun() {
       btnMode.title = 'Akun User';
     }
   }
-// sesi cek jika akun sudah login
+
   if (linkAuth) {
     if (sesi.sudahLogin) {
       linkAuth.textContent = 'Logout';
@@ -60,14 +60,14 @@ function perbaruiTampilanAkun() {
         e.preventDefault();
         localStorage.removeItem('indiearc_sesi');
         alert('Berhasil logout.');
-        window.location.href = 'Index.html';
+        window.location.href = 'index.html';
       };
     } else {
       linkAuth.textContent = 'Login';
-      linkAuth.href = 'Login.html';
+      linkAuth.href = 'index.html';
     }
   }
-//bagian halaman devhub (kalo g login fitur dikunci)
+
   if (linkDevHub) {
     if (!sesi.sudahLogin || sesi.role !== 'developer' || sesi.mode !== 'developer') {
       linkDevHub.classList.add('terkunci');
@@ -77,7 +77,7 @@ function perbaruiTampilanAkun() {
       linkDevHub.title = 'Dashboard Developer';
     }
   }
- //bagian pojok atas kanan
+
   if (sapaanToko) {
     const info = sesi.sudahLogin
       ? 'Login sebagai ' + sesi.username
@@ -123,7 +123,7 @@ function perbaruiTampilanAkun() {
 
 perbaruiTampilanAkun();
 
-// tombol status akun di navbar khusus buat akun developer aja ye coy
+// tombol status akun di navbar
 const btnMode = document.getElementById('btnMode');
 if (btnMode) {
   btnMode.addEventListener('click', function () {
@@ -131,7 +131,7 @@ if (btnMode) {
 
     if (!sesi.sudahLogin) {
       alert('Anda belum login. Silakan login terlebih dahulu.');
-      window.location.href = 'Login.html';
+      window.location.href = 'index.html';
       return;
     }
 
@@ -162,24 +162,23 @@ if (btnMenu && menuNav) {
   });
 }
 
-// modal baca berita (Index.html)
+// modal baca berita (Dashboard.html)
 const btnBukaBerita = document.getElementById('btnBukaBerita');
 const btnTutupBerita = document.getElementById('btnTutupBerita');
 const modalBerita = document.getElementById('modalBerita');
-//buka modal
+
 if (btnBukaBerita && modalBerita) {
   btnBukaBerita.addEventListener('click', function () {
     modalBerita.showModal();
   });
 }
-//tutup modal
 if (btnTutupBerita && modalBerita) {
   btnTutupBerita.addEventListener('click', function () {
     modalBerita.close();
   });
 }
 
-// tombol suka berita (Index.html)
+// tombol suka berita (Dashboard.html)
 const btnLikeBerita = document.getElementById('btnLikeBerita');
 const jumlahLike = document.getElementById('jumlahLike');
 let sudahLike = false;
@@ -198,7 +197,7 @@ if (btnLikeBerita && jumlahLike) {
   });
 }
 
-// kirim komentar berita (Index.html)
+// kirim komentar berita (Dashboard.html)
 const formKomentar = document.getElementById('formKomentar');
 const inputKomentar = document.getElementById('inputKomentar');
 const daftarKomentar = document.getElementById('daftarKomentar');
@@ -292,7 +291,7 @@ function beliItem(nama, kategori, harga) {
   const sesi = ambilSesi();
   if (!sesi.sudahLogin) {
     alert('Silakan login terlebih dahulu sebelum membeli.');
-    window.location.href = 'Login.html';
+    window.location.href = 'index.html';
     return;
   }
   const konfirmasi = confirm('Akun: ' + sesi.username + '\nBeli "' + nama + '" seharga ' + harga + '?');
@@ -317,7 +316,7 @@ function daftarEvent(tombol, namaEvent) {
   const sesi = ambilSesi();
   if (!sesi.sudahLogin) {
     alert('Silakan login terlebih dahulu untuk mendaftar event.');
-    window.location.href = 'Login.html';
+    window.location.href = 'index.html';
     return;
   }
   alert('Berhasil mendaftar "' + namaEvent + '" atas nama ' + sesi.username + '.');
@@ -354,7 +353,7 @@ if (formPublishGame && tabelGameDev) {
     alert('Game "' + judul + '" berhasil ditambahkan.');
   });
 }
-//tombol ubah status game di dev hub
+
 function ubahStatusGame(tombol) {
   if (tombol.textContent === 'Tayang') {
     tombol.textContent = 'Draft';
@@ -407,14 +406,13 @@ if (btnResetHistory) {
   });
 }
 
-// login (Login.html)
+// login (index.html) - role terdeteksi otomatis berdasarkan akun yang masuk
 const formLogin = document.getElementById('formLogin');
 if (formLogin) {
   formLogin.addEventListener('submit', function (e) {
     e.preventDefault();
     const username = document.getElementById('loginUsername').value.trim();
     const password = document.getElementById('loginPassword').value;
-    const roleDipilih = document.querySelector('input[name="roleLogin"]:checked').value;
 
     const daftarAkun = ambilDaftarAkun();
     const akunCocok = daftarAkun.find(function (a) {
@@ -431,20 +429,15 @@ if (formLogin) {
       return;
     }
 
-    if (roleDipilih === 'developer' && akunCocok.role !== 'developer') {
-      alert('Akun ini bukan akun Developer.');
-      return;
-    }
-
     simpanSesi({
       username: akunCocok.username,
       role: akunCocok.role,
-      mode: roleDipilih,
+      mode: akunCocok.role,
       sudahLogin: true
     });
 
-    alert('Berhasil masuk sebagai ' + akunCocok.username + '.');
-    window.location.href = roleDipilih === 'developer' ? 'DevHub.html' : 'Index.html';
+    alert('Berhasil masuk sebagai ' + akunCocok.username + ' (' + akunCocok.label + ').');
+    window.location.href = akunCocok.role === 'developer' ? 'DevHub.html' : 'Dashboard.html';
   });
 }
 
@@ -490,6 +483,6 @@ if (formRegister) {
     });
 
     alert('Pendaftaran berhasil! Selamat datang, ' + username + '.');
-    window.location.href = roleDipilih === 'developer' ? 'DevHub.html' : 'Index.html';
+    window.location.href = roleDipilih === 'developer' ? 'DevHub.html' : 'Dashboard.html';
   });
 }

@@ -56,7 +56,7 @@ main {
   justify-content: space-between;
   min-height: 64px;
   gap: 12px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .logo {
@@ -78,9 +78,10 @@ main {
 .menu-nav a {
   color: var(--redup);
   text-decoration: none;
-  padding: 7px 11px;
+  padding: 7px 10px;
   border-radius: 6px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
   transition: 0.2s;
 }
 
@@ -102,6 +103,7 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .badge-mode {
@@ -886,9 +888,10 @@ main {
   font-size: 0.84rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 980px) {
   .baris-nav {
     padding: 10px 0;
+    flex-wrap: wrap;
   }
 
   .logo {
