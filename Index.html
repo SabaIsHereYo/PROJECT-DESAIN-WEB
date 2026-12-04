@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - IndieArc</title>
   <link rel="stylesheet" href="Style.css">
-  <!-- CSS Internal: pengaturan khusus halaman Login (siap diubah cepat jika diminta uji perubahan saat presentasi) -->
+  <!-- CSS Internal: pengaturan khusus halaman Login -->
   <style>
     html {
       scroll-behavior: smooth;
@@ -17,6 +17,15 @@
       outline: none;
       border-color: var(--aksen);
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+    .tautan-lupa-sandi {
+      align-self: flex-end;
+      font-size: 0.82rem;
+      color: var(--aksen);
+      text-decoration: none;
+    }
+    .tautan-lupa-sandi:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -42,18 +51,18 @@
         <p>User: <code>Budi_Gamer</code> &bull; Sandi: <code>user123</code></p>
       </aside>
 
-      <!-- ID formLogin: form masuk akun untuk validasi username & kata sandi (role otomatis terdeteksi dari data akun di script.js) -->
+      <!-- ID formLogin: form masuk akun -->
       <form id="formLogin" class="form-auth">
         <div class="grup-input">
           <label for="loginUsername">Username</label>
-          <!-- ID loginUsername: input username yang dicocokkan dengan daftar akun di script.js -->
           <input type="text" id="loginUsername" placeholder="Masukkan username" required>
         </div>
 
         <div class="grup-input">
           <label for="loginPassword">Kata Sandi</label>
-          <!-- ID loginPassword: input kata sandi untuk verifikasi akun saat login -->
           <input type="password" id="loginPassword" placeholder="Masukkan kata sandi" required>
+          <!-- Tautan tepat di bawah box input kata sandi -->
+          <a href="#lupa-sandi" id="linkLupaSandi" class="tautan-lupa-sandi">Lupa kata sandi?</a>
         </div>
 
         <button type="submit" class="tombol tombol-utama tombol-penuh">Masuk</button>
@@ -64,6 +73,28 @@
       </p>
     </section>
   </main>
+
+  <!-- Modal Lupa Kata Sandi -->
+  <dialog id="modalLupaSandi" class="modal-dialog">
+    <div class="atas-modal">
+      <h2>Atur Ulang Kata Sandi</h2>
+      <button type="button" id="btnTutupLupaSandi" class="tutup-modal">&times;</button>
+    </div>
+
+    <form id="formLupaSandi" class="form-auth">
+      <div class="grup-input">
+        <label for="resetUsername">Username</label>
+        <input type="text" id="resetUsername" placeholder="Username terdaftar" required>
+      </div>
+
+      <div class="grup-input">
+        <label for="resetPasswordBaru">Kata Sandi Baru</label>
+        <input type="password" id="resetPasswordBaru" placeholder="Minimal 6 karakter" minlength="6" required>
+      </div>
+
+      <button type="submit" class="tombol tombol-utama tombol-penuh">Simpan Sandi Baru</button>
+    </form>
+  </dialog>
 
   <footer class="kaki-web">
     <div class="wadah">
@@ -86,30 +117,6 @@
             <li><a href="Dashboard.html#diskusi">Forum Diskusi <span class="badge-footer">2k+ member</span></a></li>
             <li><a href="Event.html">IndieArc Jam #12</a></li>
           </ul>
-        </div>
-
-        <div class="kolom-footer">
-          <h3>Proyek &amp; Repository (Dummy)</h3>
-          <div class="grup-supporter">
-            <div>
-              <span class="sub-footer">Tim Kontributor</span>
-              <div class="baris-avatar">
-                <span class="avatar-bulat" title="Raka Pratama (Dummy)">RP</span>
-                <span class="avatar-bulat avatar-aksen" title="Dina Lestari (Dummy)">DL</span>
-                <span class="avatar-bulat avatar-gelap" title="Tim IndieArc Demo">IA</span>
-              </div>
-            </div>
-            <div>
-              <span class="sub-footer">Source Code</span>
-              <!-- Tautan repository dummy (bukan data asli) dengan ikon inline SVG -->
-              <a href="#repository-dummy" onclick="alert('Repository Dummy: github.com/indiearc-demo/project-web-dummy'); return false;" class="tombol-github" title="Tautan repository dummy">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                <span>GitHub Demo</span>
-              </a>
-            </div>
-          </div>
         </div>
       </div>
 
