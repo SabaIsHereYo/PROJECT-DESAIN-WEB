@@ -4,12 +4,21 @@ const AKUN_BAWAAN = [
   { username: 'Budi_Gamer', password: 'user123', role: 'user', label: 'User' },
   { username: 'admin', password: 'admin123', role: 'developer', label: 'Developer' }
 ];
-// ya buat gabunguin akun bawaan sama akun baru yg pernah dibuat di halaman register
+
 function ambilDaftarAkun() {
   const akunTersimpan = JSON.parse(localStorage.getItem('indiearc_accounts')) || [];
-  return AKUN_BAWAAN.concat(akunTersimpan); 
+  const sandiBaruMap = JSON.parse(localStorage.getItem('indiearc_password_overrides')) || {};
+  const semuaAkun = AKUN_BAWAAN.concat(akunTersimpan);
+
+  return semuaAkun.map(function (akun) {
+    const kunci = akun.username.toLowerCase();
+    if (sandiBaruMap[kunci]) {
+      return Object.assign({}, akun, { password: sandiBaruMap[kunci] });
+    }
+    return akun;
+  });
 }
-// buat ngebaca login
+
 function ambilSesi() {
   const defaultSesi = {
     username: 'Tamu',
@@ -19,12 +28,12 @@ function ambilSesi() {
   };
   return JSON.parse(localStorage.getItem('indiearc_sesi')) || defaultSesi;
 }
-// buat nyimpen data login 
+
 function simpanSesi(sesiBaru) {
   localStorage.setItem('indiearc_sesi', JSON.stringify(sesiBaru));
 }
 
-// perbarui tampilan navbar dan halaman sesuai akun yang login sebagai apa gitu coy
+// perbarui tampilan navbar dan halaman sesuai akun yang login
 function perbaruiTampilanAkun() {
   const sesi = ambilSesi();
   const btnMode = document.getElementById('btnMode');
@@ -51,7 +60,7 @@ function perbaruiTampilanAkun() {
       btnMode.title = 'Akun User';
     }
   }
-// sesi cek jika akun sudah login
+
   if (linkAuth) {
     if (sesi.sudahLogin) {
       linkAuth.textContent = 'Logout';
@@ -60,14 +69,14 @@ function perbaruiTampilanAkun() {
         e.preventDefault();
         localStorage.removeItem('indiearc_sesi');
         alert('Berhasil logout.');
-        window.location.href = 'Index.html';
+        window.location.href = 'index.html';
       };
     } else {
       linkAuth.textContent = 'Login';
-      linkAuth.href = 'Login.html';
+      linkAuth.href = 'index.html';
     }
   }
-//bagian halaman devhub (kalo g login fitur dikunci)
+
   if (linkDevHub) {
     if (!sesi.sudahLogin || sesi.role !== 'developer' || sesi.mode !== 'developer') {
       linkDevHub.classList.add('terkunci');
@@ -77,7 +86,7 @@ function perbaruiTampilanAkun() {
       linkDevHub.title = 'Dashboard Developer';
     }
   }
- //bagian pojok atas kanan
+
   if (sapaanToko) {
     const info = sesi.sudahLogin
       ? 'Login sebagai ' + sesi.username
@@ -123,7 +132,7 @@ function perbaruiTampilanAkun() {
 
 perbaruiTampilanAkun();
 
-// tombol status akun di navbar khusus buat akun developer aja ye coy
+// tombol status akun di navbar
 const btnMode = document.getElementById('btnMode');
 if (btnMode) {
   btnMode.addEventListener('click', function () {
@@ -131,7 +140,7 @@ if (btnMode) {
 
     if (!sesi.sudahLogin) {
       alert('Anda belum login. Silakan login terlebih dahulu.');
-      window.location.href = 'Login.html';
+      window.location.href = 'index.html';
       return;
     }
 
@@ -162,24 +171,23 @@ if (btnMenu && menuNav) {
   });
 }
 
-// modal baca berita (Index.html)
+// modal baca berita (Dashboard.html)
 const btnBukaBerita = document.getElementById('btnBukaBerita');
 const btnTutupBerita = document.getElementById('btnTutupBerita');
 const modalBerita = document.getElementById('modalBerita');
-//buka modal
+
 if (btnBukaBerita && modalBerita) {
   btnBukaBerita.addEventListener('click', function () {
     modalBerita.showModal();
   });
 }
-//tutup modal
 if (btnTutupBerita && modalBerita) {
   btnTutupBerita.addEventListener('click', function () {
     modalBerita.close();
   });
 }
 
-// tombol suka berita (Index.html)
+// tombol suka berita (Dashboard.html)
 const btnLikeBerita = document.getElementById('btnLikeBerita');
 const jumlahLike = document.getElementById('jumlahLike');
 let sudahLike = false;
@@ -198,7 +206,7 @@ if (btnLikeBerita && jumlahLike) {
   });
 }
 
-// kirim komentar berita (Index.html)
+// kirim komentar berita (Dashboard.html)
 const formKomentar = document.getElementById('formKomentar');
 const inputKomentar = document.getElementById('inputKomentar');
 const daftarKomentar = document.getElementById('daftarKomentar');
@@ -219,9 +227,44 @@ if (formKomentar && inputKomentar && daftarKomentar) {
   });
 }
 
-// filter kategori (TokoGame.html & PasarAset.html)
+// filter kategori, tag genre, dan pencarian (TokoGame.html & PasarAset.html)
 const tombolFilter = document.querySelectorAll('.tombol-filter');
+const tombolGenre = document.querySelectorAll('.tombol-genre');
+const tagGenreKartu = document.querySelectorAll('.tag-genre[data-genre]');
 const itemFilter = document.querySelectorAll('.item-filter');
+const cariGame = document.getElementById('cariGame');
+const pesanKosongToko = document.getElementById('pesanKosongToko');
+
+let kategoriAktif = 'semua';
+let genreAktif = 'semua';
+
+function terapkanFilterKatalog() {
+  const kataKunci = cariGame ? cariGame.value.trim().toLowerCase() : '';
+  let jumlahTampil = 0;
+
+  itemFilter.forEach(function (item) {
+    const kategoriItem = item.getAttribute('data-kategori') || '';
+    const genreItem = (item.getAttribute('data-genre') || '').toLowerCase().split(/\s+/).filter(Boolean);
+    const judul = (item.getAttribute('data-judul') || '').toLowerCase();
+
+    const cocokKategori = kategoriAktif === 'semua' || kategoriItem === kategoriAktif;
+    const cocokGenre = genreAktif === 'semua' || genreItem.includes(genreAktif);
+    const cocokCari = !kataKunci || judul.includes(kataKunci) || genreItem.some(function (g) {
+      return g.includes(kataKunci);
+    });
+
+    if (cocokKategori && cocokGenre && cocokCari) {
+      item.style.display = 'flex';
+      jumlahTampil++;
+    } else {
+      item.style.display = 'none';
+    }
+  });
+
+  if (pesanKosongToko) {
+    pesanKosongToko.style.display = jumlahTampil === 0 ? 'block' : 'none';
+  }
+}
 
 tombolFilter.forEach(function (btn) {
   btn.addEventListener('click', function () {
@@ -229,29 +272,39 @@ tombolFilter.forEach(function (btn) {
       b.classList.remove('aktif');
     });
     btn.classList.add('aktif');
-
-    const kategoriDipilih = btn.getAttribute('data-kategori');
-    itemFilter.forEach(function (item) {
-      const kategoriItem = item.getAttribute('data-kategori');
-      if (kategoriDipilih === 'semua' || kategoriItem === kategoriDipilih) {
-        item.style.display = 'flex';
-      } else {
-        item.style.display = 'none';
-      }
-    });
+    kategoriAktif = btn.getAttribute('data-kategori') || 'semua';
+    terapkanFilterKatalog();
   });
 });
 
-// pencarian game (TokoGame.html)
-const cariGame = document.getElementById('cariGame');
-if (cariGame) {
-  cariGame.addEventListener('input', function () {
-    const kataKunci = cariGame.value.toLowerCase();
-    itemFilter.forEach(function (item) {
-      const judul = (item.getAttribute('data-judul') || '').toLowerCase();
-      item.style.display = judul.includes(kataKunci) ? 'flex' : 'none';
-    });
+function pilihGenre(genreDipilih) {
+  genreAktif = genreDipilih || 'semua';
+  tombolGenre.forEach(function (btn) {
+    if (btn.getAttribute('data-genre') === genreAktif) {
+      btn.classList.add('aktif');
+    } else {
+      btn.classList.remove('aktif');
+    }
   });
+  terapkanFilterKatalog();
+}
+
+tombolGenre.forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    pilihGenre(btn.getAttribute('data-genre'));
+  });
+});
+
+// klik tag genre di dalam kartu game langsung memfilter berdasarkan genre tersebut
+tagGenreKartu.forEach(function (tag) {
+  tag.addEventListener('click', function () {
+    const genreTag = tag.getAttribute('data-genre');
+    pilihGenre(genreAktif === genreTag ? 'semua' : genreTag);
+  });
+});
+
+if (cariGame) {
+  cariGame.addEventListener('input', terapkanFilterKatalog);
 }
 
 // wishlist game (TokoGame.html)
@@ -292,7 +345,7 @@ function beliItem(nama, kategori, harga) {
   const sesi = ambilSesi();
   if (!sesi.sudahLogin) {
     alert('Silakan login terlebih dahulu sebelum membeli.');
-    window.location.href = 'Login.html';
+    window.location.href = 'index.html';
     return;
   }
   const konfirmasi = confirm('Akun: ' + sesi.username + '\nBeli "' + nama + '" seharga ' + harga + '?');
@@ -317,7 +370,7 @@ function daftarEvent(tombol, namaEvent) {
   const sesi = ambilSesi();
   if (!sesi.sudahLogin) {
     alert('Silakan login terlebih dahulu untuk mendaftar event.');
-    window.location.href = 'Login.html';
+    window.location.href = 'index.html';
     return;
   }
   alert('Berhasil mendaftar "' + namaEvent + '" atas nama ' + sesi.username + '.');
@@ -337,12 +390,14 @@ if (formPublishGame && tabelGameDev) {
   formPublishGame.addEventListener('submit', function (e) {
     e.preventDefault();
     const judul = document.getElementById('judulGameBaru').value.trim();
+    const genreEl = document.getElementById('genreGameBaru');
+    const genre = genreEl ? genreEl.value : 'Indie';
     const jenis = document.getElementById('jenisRilisBaru').value;
     const harga = document.getElementById('hargaGameBaru').value.trim();
 
     const baris = document.createElement('tr');
     baris.innerHTML =
-      '<td><strong>' + judul + '</strong> (' + jenis + ')</td>' +
+      '<td><strong>' + judul + '</strong> (' + jenis + ') <span class="tag-genre tag-genre-statis">#' + genre + '</span></td>' +
       '<td><button class="badge-aktif tombol-status" onclick="ubahStatusGame(this)">Tayang</button></td>' +
       '<td>' + harga + '</td>' +
       '<td>1 orang</td>' +
@@ -354,7 +409,7 @@ if (formPublishGame && tabelGameDev) {
     alert('Game "' + judul + '" berhasil ditambahkan.');
   });
 }
-//tombol ubah status game di dev hub
+
 function ubahStatusGame(tombol) {
   if (tombol.textContent === 'Tayang') {
     tombol.textContent = 'Draft';
@@ -407,14 +462,13 @@ if (btnResetHistory) {
   });
 }
 
-// login (Login.html)
+// login (index.html) - role terdeteksi otomatis berdasarkan akun yang masuk
 const formLogin = document.getElementById('formLogin');
 if (formLogin) {
   formLogin.addEventListener('submit', function (e) {
     e.preventDefault();
     const username = document.getElementById('loginUsername').value.trim();
     const password = document.getElementById('loginPassword').value;
-    const roleDipilih = document.querySelector('input[name="roleLogin"]:checked').value;
 
     const daftarAkun = ambilDaftarAkun();
     const akunCocok = daftarAkun.find(function (a) {
@@ -431,20 +485,80 @@ if (formLogin) {
       return;
     }
 
-    if (roleDipilih === 'developer' && akunCocok.role !== 'developer') {
-      alert('Akun ini bukan akun Developer.');
-      return;
-    }
-
     simpanSesi({
       username: akunCocok.username,
       role: akunCocok.role,
-      mode: roleDipilih,
+      mode: akunCocok.role,
       sudahLogin: true
     });
 
-    alert('Berhasil masuk sebagai ' + akunCocok.username + '.');
-    window.location.href = roleDipilih === 'developer' ? 'DevHub.html' : 'Index.html';
+    alert('Berhasil masuk sebagai ' + akunCocok.username + ' (' + akunCocok.label + ').');
+    window.location.href = akunCocok.role === 'developer' ? 'DevHub.html' : 'Dashboard.html';
+  });
+}
+
+
+// lupa kata sandi (index.html) - simulasi lokal menggunakan localStorage tanpa database
+const btnLupaSandi = document.getElementById('btnLupaSandi');
+const btnTutupLupaSandi = document.getElementById('btnTutupLupaSandi');
+const modalLupaSandi = document.getElementById('modalLupaSandi');
+const formLupaSandi = document.getElementById('formLupaSandi');
+
+if (btnLupaSandi && modalLupaSandi) {
+  btnLupaSandi.addEventListener('click', function () {
+    const inputLoginUser = document.getElementById('loginUsername');
+    const inputResetUser = document.getElementById('resetUsername');
+    if (inputLoginUser && inputResetUser && inputLoginUser.value.trim()) {
+      inputResetUser.value = inputLoginUser.value.trim();
+    }
+    modalLupaSandi.showModal();
+  });
+}
+
+if (btnTutupLupaSandi && modalLupaSandi) {
+  btnTutupLupaSandi.addEventListener('click', function () {
+    modalLupaSandi.close();
+  });
+}
+
+if (formLupaSandi) {
+  formLupaSandi.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const username = document.getElementById('resetUsername').value.trim();
+    const sandiBaru = document.getElementById('resetPasswordBaru').value;
+    const konfirmasi = document.getElementById('resetKonfirmasi').value;
+
+    if (sandiBaru.length < 6) {
+      alert('Kata sandi baru minimal 6 karakter.');
+      return;
+    }
+
+    if (sandiBaru !== konfirmasi) {
+      alert('Konfirmasi kata sandi baru tidak cocok.');
+      return;
+    }
+
+    const daftarAkun = ambilDaftarAkun();
+    const akunCocok = daftarAkun.find(function (a) {
+      return a.username.toLowerCase() === username.toLowerCase();
+    });
+
+    if (!akunCocok) {
+      alert('Username "' + username + '" tidak ditemukan. Pastikan akun sudah terdaftar.');
+      return;
+    }
+
+    // simpan kata sandi baru di localStorage (berlaku untuk akun bawaan maupun akun hasil register)
+    const sandiBaruMap = JSON.parse(localStorage.getItem('indiearc_password_overrides')) || {};
+    sandiBaruMap[akunCocok.username.toLowerCase()] = sandiBaru;
+    localStorage.setItem('indiearc_password_overrides', JSON.stringify(sandiBaruMap));
+
+    alert('Kata sandi untuk "' + akunCocok.username + '" berhasil diperbarui! Silakan login dengan kata sandi baru.');
+    formLupaSandi.reset();
+    if (modalLupaSandi) modalLupaSandi.close();
+
+    const inputLoginUser = document.getElementById('loginUsername');
+    if (inputLoginUser) inputLoginUser.value = akunCocok.username;
   });
 }
 
@@ -490,6 +604,6 @@ if (formRegister) {
     });
 
     alert('Pendaftaran berhasil! Selamat datang, ' + username + '.');
-    window.location.href = roleDipilih === 'developer' ? 'DevHub.html' : 'Index.html';
+    window.location.href = roleDipilih === 'developer' ? 'DevHub.html' : 'Dashboard.html';
   });
 }

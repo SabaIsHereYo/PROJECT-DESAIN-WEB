@@ -5,24 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pasar Aset - IndieArc</title>
   <link rel="stylesheet" href="Style.css">
+  <!-- CSS Internal: pengaturan khusus halaman Pasar Aset (siap diubah cepat jika diminta uji perubahan saat presentasi) -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .kartu {
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kartu:hover {
+      transform: translateY(-3px);
+      border-color: var(--aksen);
+    }
+  </style>
 </head>
 <body>
 
   <header class="kepala-web">
     <div class="wadah baris-nav">
-      <a href="Index.html" class="logo">Indie<span>Arc</span></a>
+      <a href="Dashboard.html" class="logo">Indie<span>Arc</span></a>
+      <!-- ID btnMenu: tombol hamburger untuk buka/tutup menu navigasi di layar mobile/tablet (script.js) -->
       <button class="tombol-menu" id="btnMenu" aria-label="Buka Menu">&#9776;</button>
+      <!-- ID menuNav: daftar menu navigasi utama yang menerima class "buka" saat tombol menu diklik -->
       <nav class="menu-nav" id="menuNav">
-        <a href="Index.html">Berita</a>
+        <a href="Dashboard.html">Berita</a>
         <a href="TokoGame.html">Toko Game</a>
         <a href="Event.html">Event &amp; Jam</a>
         <a href="PasarAset.html" class="aktif">Pasar Aset</a>
+        <!-- ID linkDevHub: tautan Dev Hub yang otomatis diberi class "terkunci" jika bukan akun Developer aktif -->
         <a href="DevHub.html" id="linkDevHub">Dev Hub</a>
         <a href="HistoryPembelianUser.html">History</a>
       </nav>
       <div class="area-akun">
+        <!-- ID btnMode: badge status akun di navbar; diklik untuk login atau beralih mode User/Developer -->
         <button class="badge-mode" id="btnMode" title="Status Akun">Belum Login</button>
-        <a href="Login.html" class="tombol tombol-kecil tombol-sekunder" id="linkAuth">Login</a>
+        <!-- ID linkAuth: tombol Login/Logout dinamis yang teks dan aksinya diatur otomatis oleh script.js -->
+        <a href="index.html" class="tombol tombol-kecil tombol-sekunder" id="linkAuth">Login</a>
       </div>
     </div>
   </header>
@@ -34,6 +52,7 @@
         <p>Beli aset buatan kreator atau unduh aset gratis berlisensi CC0.</p>
       </div>
 
+      <!-- ID filterAset: kelompok tombol filter kategori aset berdasarkan atribut data-kategori -->
       <div class="baris-filter" id="filterAset">
         <button class="tombol-filter aktif" data-kategori="semua">Semua Aset</button>
         <button class="tombol-filter" data-kategori="berbayar">Berbayar</button>
@@ -114,7 +133,7 @@
         <div class="kolom-footer">
           <h3>Navigasi</h3>
           <ul>
-            <li><a href="Index.html">Berita &amp; Beranda</a></li>
+            <li><a href="Dashboard.html">Berita &amp; Beranda</a></li>
             <li><a href="TokoGame.html">Toko Game</a></li>
             <li><a href="Event.html">Event &amp; Game Jam</a></li>
             <li><a href="PasarAset.html">Pasar Aset</a></li>
@@ -126,29 +145,30 @@
           <ul>
             <li><a href="DevHub.html">Dev Hub</a></li>
             <li><a href="HistoryPembelianUser.html">History Pembelian</a></li>
-            <li><a href="Index.html#diskusi">Forum Diskusi <span class="badge-footer">2k+ member</span></a></li>
+            <li><a href="Dashboard.html#diskusi">Forum Diskusi <span class="badge-footer">2k+ member</span></a></li>
             <li><a href="Event.html">IndieArc Jam #12</a></li>
           </ul>
         </div>
 
         <div class="kolom-footer">
-          <h3>Proyek &amp; Repository</h3>
+          <h3>Proyek &amp; Repository (Dummy)</h3>
           <div class="grup-supporter">
             <div>
-              <span class="sub-footer">Kontributor</span>
+              <span class="sub-footer">Tim Kontributor</span>
               <div class="baris-avatar">
-                <span class="avatar-bulat" title="Saba">SB</span>
-                <span class="avatar-bulat avatar-aksen" title="IndieArc">IA</span>
-                <span class="avatar-bulat avatar-gelap" title="Web Dev">&lt;/&gt;</span>
+                <span class="avatar-bulat" title="Raka Pratama (Dummy)">RP</span>
+                <span class="avatar-bulat avatar-aksen" title="Dina Lestari (Dummy)">DL</span>
+                <span class="avatar-bulat avatar-gelap" title="Tim IndieArc Demo">IA</span>
               </div>
             </div>
             <div>
               <span class="sub-footer">Source Code</span>
-              <a href="https://github.com/SabaIsHereYo/PROJECT-DESAIN-WEB.git" target="_blank" rel="noopener" class="tombol-github">
+              <!-- Tautan repository dummy (bukan data asli) dengan ikon inline SVG -->
+              <a href="#repository-dummy" onclick="alert('Repository Dummy: github.com/indiearc-demo/project-web-dummy'); return false;" class="tombol-github" title="Tautan repository dummy">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                   <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
                 </svg>
-                <span>GitHub Repository</span>
+                <span>GitHub Demo</span>
               </a>
             </div>
           </div>
@@ -156,7 +176,7 @@
       </div>
 
       <div class="bawah-footer">
-        <p>Copyright &copy; 2026 IndieArc. Dibuat untuk Proyek Desain Web.</p>
+        <p>Copyright &copy; 2026 IndieArc Demo. Kontak dummy: halo@indiearc-demo.test &bull; Proyek Simulasi Desain Web.</p>
       </div>
     </div>
   </footer>

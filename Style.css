@@ -56,7 +56,7 @@ main {
   justify-content: space-between;
   min-height: 64px;
   gap: 12px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .logo {
@@ -78,9 +78,10 @@ main {
 .menu-nav a {
   color: var(--redup);
   text-decoration: none;
-  padding: 7px 11px;
+  padding: 7px 10px;
   border-radius: 6px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
   transition: 0.2s;
 }
 
@@ -102,6 +103,7 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .badge-mode {
@@ -535,7 +537,7 @@ main {
 
 .form-upload-game {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr auto;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
   gap: 10px;
   margin-top: 12px;
 }
@@ -886,9 +888,108 @@ main {
   font-size: 0.84rem;
 }
 
-@media (max-width: 768px) {
+/* Tag Genre (TokoGame.html & DevHub.html) */
+.baris-tag-genre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: -12px;
+  margin-bottom: 24px;
+}
+
+.label-genre {
+  font-size: 0.84rem;
+  color: var(--redup);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.tombol-genre {
+  background-color: #151922;
+  color: var(--redup);
+  border: 1px solid var(--garis);
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tombol-genre:hover {
+  border-color: var(--ungu);
+  color: #fff;
+}
+
+.tombol-genre.aktif {
+  background-color: var(--ungu);
+  border-color: var(--ungu);
+  color: #fff;
+  font-weight: 600;
+}
+
+.daftar-tag-genre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag-genre {
+  display: inline-block;
+  background-color: rgba(168, 85, 247, 0.14);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tag-genre:hover {
+  background-color: var(--ungu);
+  color: #fff;
+  border-color: var(--ungu);
+}
+
+.tag-genre-statis {
+  cursor: default;
+  margin-left: 6px;
+}
+
+.tag-genre-statis:hover {
+  background-color: rgba(168, 85, 247, 0.14);
+  color: #d8b4fe;
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+/* Lupa Kata Sandi (index.html) */
+.baris-lupa-sandi {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.link-lupa-sandi {
+  background: none;
+  border: none;
+  color: var(--aksen);
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.link-lupa-sandi:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 980px) {
   .baris-nav {
     padding: 10px 0;
+    flex-wrap: wrap;
   }
 
   .logo {
