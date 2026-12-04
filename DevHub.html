@@ -95,6 +95,15 @@
         <form class="form-upload-game" id="formPublishGame">
           <!-- ID judulGameBaru: input judul game baru pada form rilis game -->
           <input type="text" id="judulGameBaru" placeholder="Judul Game" required>
+          <!-- ID genreGameBaru: dropdown pilihan tag genre game baru tanpa database -->
+          <select id="genreGameBaru">
+            <option value="RPG">#RPG</option>
+            <option value="Aksi">#Aksi</option>
+            <option value="Petualangan">#Petualangan</option>
+            <option value="Simulasi">#Simulasi</option>
+            <option value="Santai">#Santai</option>
+            <option value="Balap">#Balap</option>
+          </select>
           <!-- ID jenisRilisBaru: dropdown pilihan jenis rilis (Full Game / Demo Gratis) -->
           <select id="jenisRilisBaru">
             <option value="Full Game">Full Game</option>
@@ -122,7 +131,7 @@
           <!-- ID tabelGameDev: badan tabel daftar game; baris game baru ditambahkan ke sini oleh script.js -->
           <tbody id="tabelGameDev">
             <tr>
-              <td><strong>Nusantara Quest: Reborn</strong></td>
+              <td><strong>Nusantara Quest: Reborn</strong> <span class="tag-genre tag-genre-statis">#RPG</span></td>
               <td><button class="badge-aktif tombol-status" onclick="ubahStatusGame(this)">Tayang</button></td>
               <td>Rp 50.000</td>
               <td>920 orang</td>
@@ -130,7 +139,7 @@
               <td>Rp 48.250.000</td>
             </tr>
             <tr>
-              <td><strong>Pixel Runner 2D</strong></td>
+              <td><strong>Pixel Runner 2D</strong> <span class="tag-genre tag-genre-statis">#Aksi</span></td>
               <td><button class="badge-aktif tombol-status" onclick="ubahStatusGame(this)">Tayang</button></td>
               <td>Gratis</td>
               <td>500 orang</td>

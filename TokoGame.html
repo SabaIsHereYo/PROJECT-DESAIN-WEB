@@ -68,17 +68,33 @@
         <input type="search" id="cariGame" class="input-cari" placeholder="Cari judul game...">
       </div>
 
+      <!-- ID filterGenre: baris filter tag genre tanpa database (menyaring kartu berdasarkan atribut data-genre) -->
+      <div class="baris-tag-genre" id="filterGenre">
+        <span class="label-genre">Tag Genre:</span>
+        <button type="button" class="tombol-genre aktif" data-genre="semua">Semua Genre</button>
+        <button type="button" class="tombol-genre" data-genre="rpg">#RPG</button>
+        <button type="button" class="tombol-genre" data-genre="aksi">#Aksi</button>
+        <button type="button" class="tombol-genre" data-genre="petualangan">#Petualangan</button>
+        <button type="button" class="tombol-genre" data-genre="simulasi">#Simulasi</button>
+        <button type="button" class="tombol-genre" data-genre="santai">#Santai</button>
+        <button type="button" class="tombol-genre" data-genre="balap">#Balap</button>
+      </div>
+
       <!-- ID daftarGame: wadah grid seluruh kartu game pada halaman Toko Game -->
       <div class="grid-kartu" id="daftarGame">
-        <article class="kartu item-filter" data-kategori="berbayar" data-judul="nusantara quest reborn">
+        <article class="kartu item-filter" data-kategori="berbayar" data-genre="rpg petualangan" data-judul="nusantara quest reborn">
           <img src="img/nusantara quest.jpg" alt="Nusantara Quest">
           <div class="isi-kartu">
             <div class="atas-kartu">
-              <span class="tag-platform">RPG &bull; IndieStudio_ID</span>
+              <span class="tag-platform">Full Game &bull; IndieStudio_ID</span>
               <button class="tombol-wishlist" onclick="toggleWishlist(this, 'Nusantara Quest: Reborn')" title="Wishlist">&#9825;</button>
             </div>
             <h3>Nusantara Quest: Reborn</h3>
             <p>Petualangan RPG bergaya piksel dengan latar cerita rakyat kepulauan.</p>
+            <div class="daftar-tag-genre">
+              <button type="button" class="tag-genre" data-genre="rpg">#RPG</button>
+              <button type="button" class="tag-genre" data-genre="petualangan">#Petualangan</button>
+            </div>
             <div class="bawah-kartu">
               <span class="harga">Rp 50.000</span>
               <button class="tombol tombol-utama" onclick="beliItem('Nusantara Quest: Reborn', 'Game', 'Rp 50.000')">Beli Game</button>
@@ -86,7 +102,7 @@
           </div>
         </article>
 
-        <article class="kartu item-filter" data-kategori="demo" data-judul="aetheria chapter 0">
+        <article class="kartu item-filter" data-kategori="demo" data-genre="aksi rpg petualangan" data-judul="aetheria chapter 0">
           <img src="img/aether.jpg" alt="Aetheria Demo">
           <div class="isi-kartu">
             <div class="atas-kartu">
@@ -95,6 +111,11 @@
             </div>
             <h3>Aetheria: Chapter 0</h3>
             <p>Coba 30 menit pertama gameplay dan lawan boss pembuka sebelum rilis penuh.</p>
+            <div class="daftar-tag-genre">
+              <button type="button" class="tag-genre" data-genre="aksi">#Aksi</button>
+              <button type="button" class="tag-genre" data-genre="rpg">#RPG</button>
+              <button type="button" class="tag-genre" data-genre="petualangan">#Petualangan</button>
+            </div>
             <div class="bawah-kartu">
               <span class="harga gratis">Gratis</span>
               <button class="tombol tombol-sekunder" onclick="unduhItem('Aetheria: Chapter 0 (Demo)', 'Demo Game')">Unduh Demo</button>
@@ -102,15 +123,19 @@
           </div>
         </article>
 
-        <article class="kartu item-filter" data-kategori="berbayar" data-judul="simulasi warung kopi malam">
+        <article class="kartu item-filter" data-kategori="berbayar" data-genre="simulasi santai" data-judul="simulasi warung kopi malam">
           <img src="img/coffee sim.jpg" alt="Warung Kopi">
           <div class="isi-kartu">
             <div class="atas-kartu">
-              <span class="tag-platform">Simulasi &bull; KopiDev</span>
+              <span class="tag-platform">Full Game &bull; KopiDev</span>
               <button class="tombol-wishlist" onclick="toggleWishlist(this, 'Simulasi Warung Kopi Malam')" title="Wishlist">&#9825;</button>
             </div>
             <h3>Simulasi Warung Kopi Malam</h3>
             <p>Kelola kedai kopi kecil, racik minuman, dan dengarkan cerita pelanggan.</p>
+            <div class="daftar-tag-genre">
+              <button type="button" class="tag-genre" data-genre="simulasi">#Simulasi</button>
+              <button type="button" class="tag-genre" data-genre="santai">#Santai</button>
+            </div>
             <div class="bawah-kartu">
               <span class="harga">Rp 35.000</span>
               <button class="tombol tombol-utama" onclick="beliItem('Simulasi Warung Kopi Malam', 'Game', 'Rp 35.000')">Beli Game</button>
@@ -118,7 +143,7 @@
           </div>
         </article>
 
-        <article class="kartu item-filter" data-kategori="demo" data-judul="jakarta midnight drift">
+        <article class="kartu item-filter" data-kategori="demo" data-genre="balap aksi" data-judul="jakarta midnight drift">
           <img src="img/jakarta drift.jpg" alt="Neon Drift">
           <div class="isi-kartu">
             <div class="atas-kartu">
@@ -127,6 +152,10 @@
             </div>
             <h3>Jakarta Midnight Drift</h3>
             <p>Uji coba 2 lintasan balap malam dengan mobil modifikasi lokal.</p>
+            <div class="daftar-tag-genre">
+              <button type="button" class="tag-genre" data-genre="balap">#Balap</button>
+              <button type="button" class="tag-genre" data-genre="aksi">#Aksi</button>
+            </div>
             <div class="bawah-kartu">
               <span class="harga gratis">Gratis</span>
               <button class="tombol tombol-sekunder" onclick="unduhItem('Jakarta Midnight Drift (Demo)', 'Demo Game')">Unduh Demo</button>
@@ -134,6 +163,11 @@
           </div>
         </article>
       </div>
+
+      <!-- ID pesanKosongToko: pesan info jika kombinasi filter kategori, tag genre, atau pencarian tidak menemukan game -->
+      <p class="kotak-info tengah-pesan" id="pesanKosongToko" style="display: none;">
+        Tidak ada game yang cocok dengan tag genre atau kata kunci tersebut.
+      </p>
     </section>
   </main>
 
