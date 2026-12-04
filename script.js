@@ -7,16 +7,13 @@ const AKUN_BAWAAN = [
 
 function ambilDaftarAkun() {
   const akunTersimpan = JSON.parse(localStorage.getItem('indiearc_accounts')) || [];
-  const sandiBaruMap = JSON.parse(localStorage.getItem('indiearc_password_overrides')) || {};
-  const semuaAkun = AKUN_BAWAAN.concat(akunTersimpan);
-
-  return semuaAkun.map(function (akun) {
-    const kunci = akun.username.toLowerCase();
-    if (sandiBaruMap[kunci]) {
-      return Object.assign({}, akun, { password: sandiBaruMap[kunci] });
-    }
-    return akun;
+  // Filter akun bawaan yang belum pernah diubah/disimpan di localStorage
+  const bawaanBelumDiubah = AKUN_BAWAAN.filter(function (bawaan) {
+    return !akunTersimpan.some(function (t) {
+      return t.username.toLowerCase() === bawaan.username.toLowerCase();
+    });
   });
+  return akunTersimpan.concat(bawaanBelumDiubah);
 }
 
 function ambilSesi() {
@@ -453,15 +450,6 @@ if (tabelHistory) {
   });
 }
 
-const btnResetHistory = document.getElementById('btnResetHistory');
-if (btnResetHistory) {
-  btnResetHistory.addEventListener('click', function () {
-    localStorage.removeItem('indiearc_history');
-    alert('Transaksi baru telah dihapus.');
-    location.reload();
-  });
-}
-
 // login (index.html) - role terdeteksi otomatis berdasarkan akun yang masuk
 const formLogin = document.getElementById('formLogin');
 if (formLogin) {
@@ -605,5 +593,113 @@ if (formRegister) {
 
     alert('Pendaftaran berhasil! Selamat datang, ' + username + '.');
     window.location.href = roleDipilih === 'developer' ? 'DevHub.html' : 'Dashboard.html';
+  });
+}
+
+// lupa kata sandi (index.html)
+const linkLupaSandi = document.getElementById('linkLupaSandi');
+const modalLupaSandi = document.getElementById('modalLupaSandi');
+const btnTutupLupaSandi = document.getElementById('btnTutupLupaSandi');
+const formLupaSandi = document.getElementById('formLupaSandi');
+
+if (linkLupaSandi && modalLupaSandi) {
+  linkLupaSandi.addEventListener('click', function (e) {
+    e.preventDefault();
+    modalLupaSandi.showModal();
+  });
+}
+
+if (btnTutupLupaSandi && modalLupaSandi) {
+  btnTutupLupaSandi.addEventListener('click', function () {
+    modalLupaSandi.close();
+  });
+}
+
+if (formLupaSandi && modalLupaSandi) {
+  formLupaSandi.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const username = document.getElementById('resetUsername').value.trim();
+    const sandiBaru = document.getElementById('resetPasswordBaru').value;
+
+    // Cari akun di gabungan akun bawaan + akun localStorage
+    const akun = ambilDaftarAkun().find(function (a) {
+      return a.username.toLowerCase() === username.toLowerCase();
+    });
+
+    if (!akun) {
+      alert('Username tidak ditemukan.');
+      return;
+    }
+
+    // Simpan atau perbarui data akun di localStorage
+    const akunTersimpan = JSON.parse(localStorage.getItem('indiearc_accounts')) || [];
+    const idx = akunTersimpan.findIndex(function (a) {
+      return a.username.toLowerCase() === akun.username.toLowerCase();
+    });
+
+    const dataBaru = {
+      username: akun.username,
+      password: sandiBaru,
+      role: akun.role,
+      label: akun.label
+    };
+
+    if (idx !== -1) {
+      akunTersimpan[idx] = dataBaru;
+    } else {
+      akunTersimpan.push(dataBaru);
+    }
+
+    localStorage.setItem('indiearc_accounts', JSON.stringify(akunTersimpan));
+    alert('Kata sandi untuk ' + akun.username + ' berhasil diubah!');
+    formLupaSandi.reset();
+    modalLupaSandi.close();
+  });
+
+}
+// Konfigurasi file .txt lisensi (mudah ditambah atau diganti)
+const FILE_LISENSI = {
+  komersial: {
+    judul: 'Lisensi Komersial',
+    file: 'lisensi/lisensi-standar.txt'
+  },
+  cc0: {
+    judul: 'Lisensi CC0 (Gratis)',
+    file: 'lisensi/lisensi-standar.txt'
+  },
+  test: {
+    judul: 'Ini test',
+    file: 'lisensi/lisensi-test.txt'
+  }
+  // Tambah lisensi baru cukup tambah key di sini:
+  // kustom: { judul: 'Lisensi Kustom', file: 'lisensi/lisensi-kustom.txt' }
+};
+
+const modalLisensi = document.getElementById('modalLisensi');
+const btnTutupLisensi = document.getElementById('btnTutupLisensi');
+
+async function bukaLisensi(kodeLisensi) {
+  if (!modalLisensi) return;
+
+  const info = FILE_LISENSI[kodeLisensi] || FILE_LISENSI.komersial;
+  const kotakTeks = document.getElementById('isiTeksLisensi');
+
+  document.getElementById('judulModalLisensi').textContent = info.judul;
+  kotakTeks.textContent = 'Memuat teks lisensi...';
+
+  modalLisensi.showModal();
+
+  try {
+    const respon = await fetch(info.file);
+    if (!respon.ok) throw new Error('Gagal memuat');
+    kotakTeks.textContent = await respon.text();
+  } catch (err) {
+    kotakTeks.textContent = 'Teks lisensi belum dapat dimuat. Jalankan lewat web server lokal dan pastikan file lisensi tersedia.';
+  }
+}
+
+if (btnTutupLisensi && modalLisensi) {
+  btnTutupLisensi.addEventListener('click', function () {
+    modalLisensi.close();
   });
 }
