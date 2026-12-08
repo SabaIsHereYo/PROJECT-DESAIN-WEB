@@ -1,0 +1,4 @@
+Lisensi Standar IndieArc Demo
+- Boleh digunakan untuk proyek game pribadi maupun komersial.
+- Tidak perlu membayar royalti tambahan.
+- Dilarang menjual ulang atau mendistribusikan ulang file mentah aset secara terpisah.
