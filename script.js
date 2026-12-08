@@ -710,6 +710,71 @@ if (formLogin) {
   });
 }
 
+
+// lupa kata sandi (index.html) - simulasi lokal menggunakan localStorage tanpa database
+const btnLupaSandi = document.getElementById('btnLupaSandi');
+const btnTutupLupaSandi = document.getElementById('btnTutupLupaSandi');
+const modalLupaSandi = document.getElementById('modalLupaSandi');
+const formLupaSandi = document.getElementById('formLupaSandi');
+
+if (btnLupaSandi && modalLupaSandi) {
+  btnLupaSandi.addEventListener('click', function () {
+    const inputLoginUser = document.getElementById('loginUsername');
+    const inputResetUser = document.getElementById('resetUsername');
+    if (inputLoginUser && inputResetUser && inputLoginUser.value.trim()) {
+      inputResetUser.value = inputLoginUser.value.trim();
+    }
+    modalLupaSandi.showModal();
+  });
+}
+
+if (btnTutupLupaSandi && modalLupaSandi) {
+  btnTutupLupaSandi.addEventListener('click', function () {
+    modalLupaSandi.close();
+  });
+}
+
+if (formLupaSandi) {
+  formLupaSandi.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const username = document.getElementById('resetUsername').value.trim();
+    const sandiBaru = document.getElementById('resetPasswordBaru').value;
+    const konfirmasi = document.getElementById('resetKonfirmasi').value;
+
+    if (sandiBaru.length < 6) {
+      alert('Kata sandi baru minimal 6 karakter.');
+      return;
+    }
+
+    if (sandiBaru !== konfirmasi) {
+      alert('Konfirmasi kata sandi baru tidak cocok.');
+      return;
+    }
+
+    const daftarAkun = ambilDaftarAkun();
+    const akunCocok = daftarAkun.find(function (a) {
+      return a.username.toLowerCase() === username.toLowerCase();
+    });
+
+    if (!akunCocok) {
+      alert('Username "' + username + '" tidak ditemukan. Pastikan akun sudah terdaftar.');
+      return;
+    }
+
+    // simpan kata sandi baru di localStorage (berlaku untuk akun bawaan maupun akun hasil register)
+    const sandiBaruMap = JSON.parse(localStorage.getItem('indiearc_password_overrides')) || {};
+    sandiBaruMap[akunCocok.username.toLowerCase()] = sandiBaru;
+    localStorage.setItem('indiearc_password_overrides', JSON.stringify(sandiBaruMap));
+
+    alert('Kata sandi untuk "' + akunCocok.username + '" berhasil diperbarui! Silakan login dengan kata sandi baru.');
+    formLupaSandi.reset();
+    if (modalLupaSandi) modalLupaSandi.close();
+
+    const inputLoginUser = document.getElementById('loginUsername');
+    if (inputLoginUser) inputLoginUser.value = akunCocok.username;
+  });
+}
+
 // register (Register.html)
 const formRegister = document.getElementById('formRegister');
 if (formRegister) {
