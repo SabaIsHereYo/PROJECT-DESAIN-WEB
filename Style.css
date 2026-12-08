@@ -537,7 +537,7 @@ main {
 
 .form-upload-game {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr auto;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
   gap: 10px;
   margin-top: 12px;
 }
@@ -888,6 +888,210 @@ main {
   font-size: 0.84rem;
 }
 
+/* Tag Genre (TokoGame.html & DevHub.html) */
+.baris-tag-genre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: -12px;
+  margin-bottom: 24px;
+}
+
+.label-genre {
+  font-size: 0.84rem;
+  color: var(--redup);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.tombol-genre {
+  background-color: #151922;
+  color: var(--redup);
+  border: 1px solid var(--garis);
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tombol-genre:hover {
+  border-color: var(--ungu);
+  color: #fff;
+}
+
+.tombol-genre.aktif {
+  background-color: var(--ungu);
+  border-color: var(--ungu);
+  color: #fff;
+  font-weight: 600;
+}
+
+.daftar-tag-genre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag-genre {
+  display: inline-block;
+  background-color: rgba(168, 85, 247, 0.14);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tag-genre:hover {
+  background-color: var(--ungu);
+  color: #fff;
+  border-color: var(--ungu);
+}
+
+.tag-genre-statis {
+  cursor: default;
+  margin-left: 6px;
+}
+
+.tag-genre-statis:hover {
+  background-color: rgba(168, 85, 247, 0.14);
+  color: #d8b4fe;
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+/* Info Akses Role (Event.html, PasarAset.html, TokoGame.html) */
+.info-akses-role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background-color: #161b24;
+  border: 1px solid var(--garis);
+  border-left: 4px solid var(--aksen);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 22px;
+  font-size: 0.88rem;
+  color: var(--teks);
+}
+
+.info-akses-role.akses-dev {
+  border-left-color: var(--ungu);
+  background-color: rgba(168, 85, 247, 0.08);
+}
+
+.info-akses-role.akses-user {
+  border-left-color: var(--hijau);
+  background-color: rgba(16, 185, 129, 0.08);
+}
+
+.badge-akses {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+}
+
+.badge-akses-dev {
+  background-color: rgba(168, 85, 247, 0.18);
+  color: #e9d5ff;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+}
+
+.badge-akses-umum {
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.tombol-terkunci {
+  background-color: #1c222e !important;
+  color: var(--redup) !important;
+  border: 1px dashed var(--garis) !important;
+  cursor: not-allowed;
+}
+
+.tombol-terkunci:hover {
+  border-color: var(--ungu) !important;
+  color: #e9d5ff !important;
+}
+
+/* Modal Lisensi Disempurnakan (PasarAset.html) */
+.modal-lisensi {
+  max-width: 620px;
+}
+
+.meta-lisensi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.nama-aset-lisensi {
+  font-size: 0.86rem;
+  color: var(--redup);
+}
+
+.ringkasan-lisensi {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.poin-lisensi {
+  font-size: 0.82rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: #141820;
+  border: 1px solid var(--garis);
+}
+
+.poin-lisensi.boleh {
+  border-left: 3px solid var(--hijau);
+  color: #d1fae5;
+}
+
+.poin-lisensi.dilarang {
+  border-left: 3px solid #ef4444;
+  color: #fecaca;
+}
+
+.kotak-teks-lisensi {
+  white-space: pre-wrap;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  background-color: #12161e;
+  color: var(--teks);
+  padding: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--garis);
+  max-height: 240px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+}
+
+.aksi-modal-lisensi {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 980px) {
   .baris-nav {
     padding: 10px 0;
@@ -949,5 +1153,9 @@ main {
   .grid-footer {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .ringkasan-lisensi {
+    grid-template-columns: 1fr;
   }
 }

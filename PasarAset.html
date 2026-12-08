@@ -49,14 +49,19 @@
     <section class="bagian">
       <div class="judul-bagian">
         <h1>Pasar Aset Game</h1>
-        <p>Beli aset buatan kreator atau unduh aset gratis berlisensi CC0.</p>
+        <p>Beli aset produksi game buatan kreator atau unduh aset gratis berlisensi CC0 lengkap dengan rincian lisensi.</p>
+      </div>
+
+      <!-- ID infoAksesAset: kotak status hak akses Pasar Aset (lisensi & download terbuka untuk akun login, upload aset khusus Developer) -->
+      <div class="info-akses-role" id="infoAksesAset">
+        <span>Memeriksa status akses akun untuk Pasar Aset...</span>
       </div>
 
       <!-- ID filterAset: kelompok tombol filter kategori aset berdasarkan atribut data-kategori -->
       <div class="baris-filter" id="filterAset">
-        <button class="tombol-filter aktif" data-kategori="semua">Semua Aset</button>
-        <button class="tombol-filter" data-kategori="berbayar">Berbayar</button>
-        <button class="tombol-filter" data-kategori="gratis">Gratis (CC0)</button>
+        <button type="button" class="tombol-filter aktif" data-kategori="semua">Semua Aset</button>
+        <button type="button" class="tombol-filter" data-kategori="berbayar">Berbayar (Komersial)</button>
+        <button type="button" class="tombol-filter" data-kategori="gratis">Gratis (CC0)</button>
       </div>
 
       <div class="grid-kartu">
@@ -65,12 +70,12 @@
           <div class="isi-kartu">
             <span class="tag-platform">Model 3D &bull; @3DPixelArtist</span>
             <h3>Paket Bangunan Kota Low-Poly</h3>
-            <p>Berisi 45 objek gedung, jalan, dan lampu format FBX dan OBJ.</p>
+            <p>Berisi 45 objek gedung, jalan, dan lampu format FBX dan OBJ untuk engine 3D.</p>
             <div class="bawah-kartu">
               <span class="harga">Rp 95.000</span>
               <div class="grup-tombol-kartu">
-                <button class="tombol tombol-sekunder" onclick="infoLisensi('Komersial', 'Boleh dipakai untuk game komersial tanpa royalti, dilarang dijual ulang sebagai aset mentah.')">Lisensi</button>
-                <button class="tombol tombol-utama" onclick="beliItem('Paket Bangunan Kota Low-Poly', 'Aset 3D', 'Rp 95.000')">Beli</button>
+                <button type="button" class="tombol tombol-sekunder" onclick="bukaLisensi('komersial', 'Paket Bangunan Kota Low-Poly')">Lisensi</button>
+                <button type="button" class="tombol tombol-utama" onclick="beliItem('Paket Bangunan Kota Low-Poly', 'Aset 3D', 'Rp 95.000')">Beli</button>
               </div>
             </div>
           </div>
@@ -85,8 +90,8 @@
             <div class="bawah-kartu">
               <span class="harga gratis">Gratis</span>
               <div class="grup-tombol-kartu">
-                <button class="tombol tombol-sekunder" onclick="infoLisensi('CC0 Public Domain', 'Bebas dipakai untuk proyek pribadi maupun komersial.')">Lisensi</button>
-                <button class="tombol tombol-utama" onclick="unduhItem('60 Efek Suara Retro 8-Bit', 'Aset Audio CC0')">Unduh</button>
+                <button type="button" class="tombol tombol-sekunder" onclick="bukaLisensi('cc0', '60 Efek Suara Retro 8-Bit')">Lisensi</button>
+                <button type="button" class="tombol tombol-utama" onclick="unduhItem('60 Efek Suara Retro 8-Bit', 'Aset Audio CC0')">Unduh</button>
               </div>
             </div>
           </div>
@@ -97,12 +102,12 @@
           <div class="isi-kartu">
             <span class="tag-platform">UI Kit 2D &bull; @RakaUI</span>
             <h3>Antarmuka RPG Fantasi Gelap</h3>
-            <p>Ikon inventori, bar darah, tombol, dan bingkai dialog (PNG/SVG).</p>
+            <p>Ikon inventori, bar darah, tombol, dan bingkai dialog siap pakai (PNG/SVG).</p>
             <div class="bawah-kartu">
               <span class="harga">Rp 60.000</span>
               <div class="grup-tombol-kartu">
-                <button class="tombol tombol-sekunder" onclick="infoLisensi('Komersial', 'Lisensi penggunaan tak terbatas untuk game indie maupun komersial.')">Lisensi</button>
-                <button class="tombol tombol-utama" onclick="beliItem('Antarmuka RPG Fantasi Gelap', 'Aset UI', 'Rp 60.000')">Beli</button>
+                <button type="button" class="tombol tombol-sekunder" onclick="bukaLisensi('komersial', 'Antarmuka RPG Fantasi Gelap')">Lisensi</button>
+                <button type="button" class="tombol tombol-utama" onclick="beliItem('Antarmuka RPG Fantasi Gelap', 'Aset UI', 'Rp 60.000')">Beli</button>
               </div>
             </div>
           </div>
@@ -117,8 +122,8 @@
             <div class="bawah-kartu">
               <span class="harga gratis">Gratis</span>
               <div class="grup-tombol-kartu">
-                <button class="tombol tombol-sekunder" onclick="infoLisensi('CC0 Public Domain', 'Aset terbuka untuk belajar maupun proyek rilis.')">Lisensi</button>
-                <button class="tombol tombol-utama" onclick="unduhItem('Tileset Hutan & Gua 16x16', 'Aset 2D CC0')">Unduh</button>
+                <button type="button" class="tombol tombol-sekunder" onclick="bukaLisensi('cc0', 'Tileset Hutan & Gua 16x16')">Lisensi</button>
+                <button type="button" class="tombol tombol-utama" onclick="unduhItem('Tileset Hutan & Gua 16x16', 'Aset 2D CC0')">Unduh</button>
               </div>
             </div>
           </div>
@@ -126,6 +131,36 @@
       </div>
     </section>
   </main>
+
+  <!-- ID modalLisensi: elemen dialog HTML5 untuk menampilkan rincian hak, batasan, dan teks lengkap lisensi aset -->
+  <dialog id="modalLisensi" class="modal-dialog modal-lisensi">
+    <div class="atas-modal">
+      <!-- ID judulModalLisensi: judul jenis lisensi yang aktif (Komersial Standar / CC0 1.0) -->
+      <h2 id="judulModalLisensi">Detail Lisensi</h2>
+      <!-- ID btnTutupLisensi: tombol silang untuk menutup popup #modalLisensi -->
+      <button type="button" id="btnTutupLisensi" class="tutup-modal" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div class="meta-lisensi">
+      <!-- ID badgeModalLisensi: label singkat tipe lisensi (misal: Komersial • Bebas Royalti atau CC0 • Public Domain) -->
+      <span class="badge-akses badge-akses-dev" id="badgeModalLisensi">Lisensi Aset</span>
+      <!-- ID namaAsetLisensi: menampilkan nama aset yang sedang dicek lisensinya -->
+      <span class="nama-aset-lisensi" id="namaAsetLisensi"></span>
+    </div>
+
+    <!-- ID ringkasanLisensi: daftar ringkas poin Boleh (centang) & Dilarang (silang) yang diisi script.js -->
+    <div class="ringkasan-lisensi" id="ringkasanLisensi"></div>
+
+    <!-- ID isiTeksLisensi: kotak teks penuh dokumen lisensi (dimuat dari folder lisensi/*.txt dengan fallback offline) -->
+    <pre id="isiTeksLisensi" class="kotak-teks-lisensi"></pre>
+
+    <div class="aksi-modal-lisensi">
+      <!-- ID btnSalinLisensi: tombol menyalin isi teks lisensi ke clipboard -->
+      <button type="button" class="tombol tombol-sekunder" id="btnSalinLisensi">Salin Teks</button>
+      <!-- ID btnUnduhLisensi: tombol mengunduh file dokumen lisensi (.txt) secara langsung -->
+      <button type="button" class="tombol tombol-utama" id="btnUnduhLisensi">Unduh Lisensi (.txt)</button>
+    </div>
+  </dialog>
 
   <footer class="kaki-web">
     <div class="wadah">
@@ -149,31 +184,7 @@
             <li><a href="Event.html">IndieArc Jam #12</a></li>
           </ul>
         </div>
-
-        <div class="kolom-footer">
-          <h3>Proyek &amp; Repository (Dummy)</h3>
-          <div class="grup-supporter">
-            <div>
-              <span class="sub-footer">Tim Kontributor</span>
-              <div class="baris-avatar">
-                <span class="avatar-bulat" title="Raka Pratama (Dummy)">RP</span>
-                <span class="avatar-bulat avatar-aksen" title="Dina Lestari (Dummy)">DL</span>
-                <span class="avatar-bulat avatar-gelap" title="Tim IndieArc Demo">IA</span>
-              </div>
-            </div>
-            <div>
-              <span class="sub-footer">Source Code</span>
-              <!-- Tautan repository dummy (bukan data asli) dengan ikon inline SVG -->
-              <a href="#repository-dummy" onclick="alert('Repository Dummy: github.com/indiearc-demo/project-web-dummy'); return false;" class="tombol-github" title="Tautan repository dummy">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                <span>GitHub Demo</span>
-              </a>
-            </div>
-          </div>
         </div>
-      </div>
 
       <div class="bawah-footer">
         <p>Copyright &copy; 2026 IndieArc Demo. Kontak dummy: halo@indiearc-demo.test &bull; Proyek Simulasi Desain Web.</p>

@@ -95,6 +95,15 @@
         <form class="form-upload-game" id="formPublishGame">
           <!-- ID judulGameBaru: input judul game baru pada form rilis game -->
           <input type="text" id="judulGameBaru" placeholder="Judul Game" required>
+          <!-- ID genreGameBaru: dropdown pilihan tag genre game baru tanpa database -->
+          <select id="genreGameBaru">
+            <option value="RPG">#RPG</option>
+            <option value="Aksi">#Aksi</option>
+            <option value="Petualangan">#Petualangan</option>
+            <option value="Simulasi">#Simulasi</option>
+            <option value="Santai">#Santai</option>
+            <option value="Balap">#Balap</option>
+          </select>
           <!-- ID jenisRilisBaru: dropdown pilihan jenis rilis (Full Game / Demo Gratis) -->
           <select id="jenisRilisBaru">
             <option value="Full Game">Full Game</option>
@@ -122,7 +131,7 @@
           <!-- ID tabelGameDev: badan tabel daftar game; baris game baru ditambahkan ke sini oleh script.js -->
           <tbody id="tabelGameDev">
             <tr>
-              <td><strong>Nusantara Quest: Reborn</strong></td>
+              <td><strong>Nusantara Quest: Reborn</strong> <span class="tag-genre tag-genre-statis">#RPG</span></td>
               <td><button class="badge-aktif tombol-status" onclick="ubahStatusGame(this)">Tayang</button></td>
               <td>Rp 50.000</td>
               <td>920 orang</td>
@@ -130,12 +139,32 @@
               <td>Rp 48.250.000</td>
             </tr>
             <tr>
-              <td><strong>Pixel Runner 2D</strong></td>
+              <td><strong>Pixel Runner 2D</strong> <span class="tag-genre tag-genre-statis">#Aksi</span></td>
               <td><button class="badge-aktif tombol-status" onclick="ubahStatusGame(this)">Tayang</button></td>
               <td>Gratis</td>
               <td>500 orang</td>
               <td>1.750 unduhan</td>
               <td>Rp 0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sub-judul">Event Developer yang Anda Ikuti</h2>
+      <div class="tabel-wrap">
+        <table class="tabel-data">
+          <thead>
+            <tr>
+              <th>Nama Event</th>
+              <th>Kategori Akses</th>
+              <th>Tanggal Daftar</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <!-- ID tabelEventDev: menampilkan daftar event khusus Developer yang telah didaftarkan di Event.html -->
+          <tbody id="tabelEventDev">
+            <tr>
+              <td colspan="4" class="teks-redup">Belum ada event Developer yang didaftarkan. Daftar lewat halaman Event &amp; Jam.</td>
             </tr>
           </tbody>
         </table>
@@ -198,30 +227,6 @@
             <li><a href="Dashboard.html#diskusi">Forum Diskusi <span class="badge-footer">2k+ member</span></a></li>
             <li><a href="Event.html">IndieArc Jam #12</a></li>
           </ul>
-        </div>
-
-        <div class="kolom-footer">
-          <h3>Proyek &amp; Repository (Dummy)</h3>
-          <div class="grup-supporter">
-            <div>
-              <span class="sub-footer">Tim Kontributor</span>
-              <div class="baris-avatar">
-                <span class="avatar-bulat" title="Raka Pratama (Dummy)">RP</span>
-                <span class="avatar-bulat avatar-aksen" title="Dina Lestari (Dummy)">DL</span>
-                <span class="avatar-bulat avatar-gelap" title="Tim IndieArc Demo">IA</span>
-              </div>
-            </div>
-            <div>
-              <span class="sub-footer">Source Code</span>
-              <!-- Tautan repository dummy (bukan data asli) dengan ikon inline SVG -->
-              <a href="#repository-dummy" onclick="alert('Repository Dummy: github.com/indiearc-demo/project-web-dummy'); return false;" class="tombol-github" title="Tautan repository dummy">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                <span>GitHub Demo</span>
-              </a>
-            </div>
-          </div>
         </div>
       </div>
 

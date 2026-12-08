@@ -1,0 +1,20 @@
+============================================================
+LISENSI CREATIVE COMMONS ZERO (CC0 1.0 - PUBLIC DOMAIN)
+Berlaku untuk Aset Sumbangan Komunitas Gratis di IndieArc
+============================================================
+
+1. HAK PENGGUNAAN YANG DIBERIKAN
+   - 100% Gratis untuk digunakan pada proyek pribadi, tugas kuliah, game jam, maupun game komersial.
+   - Boleh disalin, dimodifikasi, di-remix, dan didistribusikan kembali dalam bentuk game jadi maupun proyek terbuka.
+   - Tidak ada kewajiban membayar royalti atau biaya lisensi apa pun.
+
+2. ATRIBUSI (KREDIT)
+   - Tidak diwajibkan mencantumkan kredit/atribusi kepada kontributor asli.
+   - Meski tidak wajib, mencantumkan nama kontributor komunitas tetap sangat dihargai.
+
+3. PENAFIAN (DISCLAIMER)
+   - Aset disediakan "apa adanya" (AS-IS) oleh kontributor komunitas tanpa garansi tertulis maupun tersirat.
+   - Pembuat aset tidak bertanggung jawab atas kendala teknis yang timbul saat integrasi ke proyek pengguna.
+
+4. CATATAN SIMULASI
+   - Dokumen lisensi ini mengikuti ringkasan Creative Commons CC0 1.0 untuk proyek web statis IndieArc Demo.
