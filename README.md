@@ -59,11 +59,20 @@ IndieArc dirancang sebagai prototipe website berbasis HTML dan CSS yang menginte
 * 📱 **Layout Responsif:** Pengaturan tampilan fleksibel berbasis Grid & Flexbox untuk berbagai ukuran layar
 * 📑 **Integrasi 4 Halaman Utama:** Selesainya rancangan halaman Utama/Store, Event Hub, Pasar Aset, dan Dashboard Developer
 
-### [v0.2] - Akun dan beberapa tambahan **
+### [v0.2] - Akun dan beberapa tambahan
 * 📝 **Halaman Login dan Registrasi:** Menambahkan Fitur *Login dan Regristrasi* Akun
 * 🔍 **Bar Pencarian:** Menggunakan keyword berdasarkan Judul game (h3)
 * 🖱️ **Dev Hub & Upload Game:** Halaman DevHub yang hanya bisa di akses saat mode Developer dan memiliki fitur menambahkan dan mengatur Game
 * 🦶 **Footer:** Berisi navigasi, Komunitas dan Kontributor
 * 🐞 **Bugfixed:** Memperbaiki dan Merapihkan beberapa fitur dan halaman
+
+### [v0.3] - Dev Mode update
+* 🤵 **Penyesuaian Dev Mode:** Penyesuaian fitur mode Dev seperti daftar event, upload aset, dan akses dev hub
+* 📃 **Lisensi:** lisensi dapat dibuka dan diedit atau dikostumisasi oleh dev (untuk konsep ini dibuat dalam bentuk txt)
+* 👤 **Guest Mode:** Menambahakan opse mode Tamu di Login
+* 🗝️ **Lupa Password:** Menambahkan Fitur Lupa Password
+* 🗑️ **Menghapus Reset Transaksi:** Menghapus fitur Reset Transaksi di halaman Histori
+* 📁 **Mengahpus repositori dan kontrobutor:** secara sederhana tidak perlu
+* 🐞 **Bugfixed:** Memperbaiki dan Merapihkan beberapa fitur dan halaman (lagi)
 
 ---
