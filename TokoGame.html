@@ -4,193 +4,183 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Toko Game - IndieArc</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="Style.css">
-  <!-- CSS Internal: pengaturan khusus halaman Toko Game (siap diubah cepat jika diminta uji perubahan saat presentasi) -->
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    .kartu {
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .kartu:hover {
-      transform: translateY(-3px);
-      border-color: var(--aksen);
-    }
-    .input-cari:focus {
-      outline: none;
-      border-color: var(--aksen);
-    }
-  </style>
 </head>
-<body>
-
-  <header class="kepala-web">
-    <div class="wadah baris-nav">
-      <a href="Dashboard.html" class="logo">Indie<span>Arc</span></a>
-      <!-- ID btnMenu: tombol hamburger untuk buka/tutup menu navigasi di layar mobile/tablet (script.js) -->
-      <button class="tombol-menu" id="btnMenu" aria-label="Buka Menu">&#9776;</button>
-      <!-- ID menuNav: daftar menu navigasi utama yang menerima class "buka" saat tombol menu diklik -->
-      <nav class="menu-nav" id="menuNav">
-        <a href="Dashboard.html">Berita</a>
-        <a href="TokoGame.html" class="aktif">Toko Game</a>
-        <a href="Event.html">Event &amp; Jam</a>
-        <a href="PasarAset.html">Pasar Aset</a>
-        <!-- ID linkDevHub: tautan Dev Hub yang otomatis diberi class "terkunci" jika bukan akun Developer aktif -->
-        <a href="DevHub.html" id="linkDevHub">Dev Hub</a>
-        <a href="HistoryPembelianUser.html">History</a>
-      </nav>
-      <div class="area-akun">
-        <!-- ID btnMode: badge status akun di navbar; diklik untuk login atau beralih mode User/Developer -->
-        <button class="badge-mode" id="btnMode" title="Status Akun">Belum Login</button>
-        <!-- ID linkAuth: tombol Login/Logout dinamis yang teks dan aksinya diatur otomatis oleh script.js -->
-        <a href="index.html" class="tombol tombol-kecil tombol-sekunder" id="linkAuth">Login</a>
+<body class="d-flex flex-column min-vh-100">
+  <header class="navbar navbar-expand-lg navbar-dark sticky-top border-bottom kepala-web">
+    <div class="container">
+      <a href="Dashboard.html" class="navbar-brand fw-bold logo">Indie<span>Arc</span></a>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button class="btn btn-sm rounded-pill badge-mode" id="btnMode" title="Status Akun">Belum Login</button>
+        <a href="Index.html" class="btn btn-sm tombol-sekunder" id="linkAuth">Login</a>
+        <button class="navbar-toggler" type="button" id="btnMenu" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-label="Buka Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
       </div>
+      <nav class="collapse navbar-collapse menu-nav order-lg-2" id="menuNav">
+        <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a href="Dashboard.html" class="nav-link">Berita</a></li>
+        <li class="nav-item"><a href="TokoGame.html" class="nav-link aktif">Toko Game</a></li>
+        <li class="nav-item"><a href="Event.html" class="nav-link">Event &amp; Jam</a></li>
+        <li class="nav-item"><a href="PasarAset.html" class="nav-link">Pasar Aset</a></li>
+        <li class="nav-item"><a href="DevHub.html" class="nav-link" id="linkDevHub">Dev Hub</a></li>
+        <li class="nav-item"><a href="HistoryPembelianUser.html" class="nav-link">History</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <main class="wadah">
-    <section class="bagian">
-      <div class="judul-bagian">
-        <h1>Toko Game &amp; Demo</h1>
-        <!-- ID sapaanToko: teks sapaan dinamis yang menampilkan username akun yang sedang login -->
-        <p id="sapaanToko">Beli game buatan kreator lokal atau coba versi demo gratis.</p>
-      </div>
+  <main class="container py-4">
+    <div class="mb-4">
+      <h1 class="h3 fw-bold mb-1">Toko Game &amp; Demo</h1>
+      <p id="sapaanToko" class="text-secondary small">Beli game buatan kreator lokal atau coba versi demo gratis.</p>
+    </div>
 
-      <div class="kontrol-katalog">
-        <!-- ID filterToko: kelompok tombol filter kategori game berdasarkan atribut data-kategori -->
-        <div class="baris-filter" id="filterToko">
-          <button class="tombol-filter aktif" data-kategori="semua">Semua</button>
-          <button class="tombol-filter" data-kategori="berbayar">Full Game</button>
-          <button class="tombol-filter" data-kategori="demo">Demo Gratis</button>
-        </div>
-        <!-- ID cariGame: kolom pencarian real-time yang menyaring kartu berdasarkan atribut data-judul -->
-        <input type="search" id="cariGame" class="input-cari" placeholder="Cari judul game...">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+      <div class="d-flex flex-wrap gap-2" id="filterToko">
+        <button class="btn btn-sm rounded-pill px-3 tombol-filter aktif" data-kategori="semua">Semua</button>
+        <button class="btn btn-sm rounded-pill px-3 tombol-filter" data-kategori="berbayar">Full Game</button>
+        <button class="btn btn-sm rounded-pill px-3 tombol-filter" data-kategori="demo">Demo Gratis</button>
       </div>
+      <input type="search" id="cariGame" class="form-control w-auto" style="min-width: 240px;" placeholder="Cari judul game...">
+    </div>
 
-      <!-- ID daftarGame: wadah grid seluruh kartu game pada halaman Toko Game -->
-      <div class="grid-kartu" id="daftarGame">
-        <article class="kartu item-filter" data-kategori="berbayar" data-judul="nusantara quest reborn">
-          <img src="img/nusantara quest.jpg" alt="Nusantara Quest">
-          <div class="isi-kartu">
-            <div class="atas-kartu">
-              <span class="tag-platform">RPG &bull; IndieStudio_ID</span>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-4" id="filterGenre">
+      <span class="small text-secondary fw-semibold">Tag Genre:</span>
+      <button type="button" class="btn btn-sm rounded-pill tombol-genre aktif" data-genre="semua">Semua Genre</button>
+      <button type="button" class="btn btn-sm rounded-pill tombol-genre" data-genre="rpg">#RPG</button>
+      <button type="button" class="btn btn-sm rounded-pill tombol-genre" data-genre="aksi">#Aksi</button>
+      <button type="button" class="btn btn-sm rounded-pill tombol-genre" data-genre="petualangan">#Petualangan</button>
+      <button type="button" class="btn btn-sm rounded-pill tombol-genre" data-genre="simulasi">#Simulasi</button>
+      <button type="button" class="btn btn-sm rounded-pill tombol-genre" data-genre="santai">#Santai</button>
+      <button type="button" class="btn btn-sm rounded-pill tombol-genre" data-genre="balap">#Balap</button>
+    </div>
+
+    <div class="row g-4" id="daftarGame">
+      <div class="col-md-6 col-lg-3 item-filter" data-kategori="berbayar" data-genre="rpg petualangan" data-judul="nusantara quest reborn">
+        <article class="card h-100 kartu">
+          <img src="img/nusantara quest.jpg" class="card-img-top" alt="Nusantara Quest">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small tag-platform">Full Game &bull; IndieStudio_ID</span>
               <button class="tombol-wishlist" onclick="toggleWishlist(this, 'Nusantara Quest: Reborn')" title="Wishlist">&#9825;</button>
             </div>
-            <h3>Nusantara Quest: Reborn</h3>
-            <p>Petualangan RPG bergaya piksel dengan latar cerita rakyat kepulauan.</p>
-            <div class="bawah-kartu">
-              <span class="harga">Rp 50.000</span>
-              <button class="tombol tombol-utama" onclick="beliItem('Nusantara Quest: Reborn', 'Game', 'Rp 50.000')">Beli Game</button>
+            <h3 class="h6 fw-bold">Nusantara Quest: Reborn</h3>
+            <p class="small text-secondary">Petualangan RPG bergaya piksel dengan latar cerita rakyat kepulauan.</p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <button type="button" class="badge rounded-pill tag-genre" data-genre="rpg">#RPG</button>
+              <button type="button" class="badge rounded-pill tag-genre" data-genre="petualangan">#Petualangan</button>
+            </div>
+            <div class="mt-auto pt-3 border-top border-secondary-subtle d-flex justify-content-between align-items-center">
+              <span class="fw-bold small">Rp 50.000</span>
+              <button class="btn btn-sm tombol-utama" onclick="beliItem('Nusantara Quest: Reborn', 'Game', 'Rp 50.000')">Beli Game</button>
             </div>
           </div>
         </article>
+      </div>
 
-        <article class="kartu item-filter" data-kategori="demo" data-judul="aetheria chapter 0">
-          <img src="img/aether.jpg" alt="Aetheria Demo">
-          <div class="isi-kartu">
-            <div class="atas-kartu">
-              <span class="tag-platform tag-demo">Versi Demo</span>
+      <div class="col-md-6 col-lg-3 item-filter" data-kategori="demo" data-genre="aksi rpg petualangan" data-judul="aetheria chapter 0">
+        <article class="card h-100 kartu">
+          <img src="img/aether.jpg" class="card-img-top" alt="Aetheria Demo">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small tag-platform tag-demo">Versi Demo</span>
               <button class="tombol-wishlist" onclick="toggleWishlist(this, 'Aetheria: Chapter 0')" title="Wishlist">&#9825;</button>
             </div>
-            <h3>Aetheria: Chapter 0</h3>
-            <p>Coba 30 menit pertama gameplay dan lawan boss pembuka sebelum rilis penuh.</p>
-            <div class="bawah-kartu">
-              <span class="harga gratis">Gratis</span>
-              <button class="tombol tombol-sekunder" onclick="unduhItem('Aetheria: Chapter 0 (Demo)', 'Demo Game')">Unduh Demo</button>
+            <h3 class="h6 fw-bold">Aetheria: Chapter 0</h3>
+            <p class="small text-secondary">Coba 30 menit pertama gameplay dan lawan boss pembuka sebelum rilis penuh.</p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <button type="button" class="badge rounded-pill tag-genre" data-genre="aksi">#Aksi</button>
+              <button type="button" class="badge rounded-pill tag-genre" data-genre="rpg">#RPG</button>
+              <button type="button" class="badge rounded-pill tag-genre" data-genre="petualangan">#Petualangan</button>
+            </div>
+            <div class="mt-auto pt-3 border-top border-secondary-subtle d-flex justify-content-between align-items-center">
+              <span class="fw-bold small harga gratis">Gratis</span>
+              <button class="btn btn-sm tombol-sekunder" onclick="unduhItem('Aetheria: Chapter 0 (Demo)', 'Demo Game')">Unduh Demo</button>
             </div>
           </div>
         </article>
+      </div>
 
-        <article class="kartu item-filter" data-kategori="berbayar" data-judul="simulasi warung kopi malam">
-          <img src="img/coffee sim.jpg" alt="Warung Kopi">
-          <div class="isi-kartu">
-            <div class="atas-kartu">
-              <span class="tag-platform">Simulasi &bull; KopiDev</span>
+      <div class="col-md-6 col-lg-3 item-filter" data-kategori="berbayar" data-genre="simulasi santai" data-judul="simulasi warung kopi malam">
+        <article class="card h-100 kartu">
+          <img src="img/coffee sim.jpg" class="card-img-top" alt="Warung Kopi">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small tag-platform">Full Game &bull; KopiDev</span>
               <button class="tombol-wishlist" onclick="toggleWishlist(this, 'Simulasi Warung Kopi Malam')" title="Wishlist">&#9825;</button>
             </div>
-            <h3>Simulasi Warung Kopi Malam</h3>
-            <p>Kelola kedai kopi kecil, racik minuman, dan dengarkan cerita pelanggan.</p>
-            <div class="bawah-kartu">
-              <span class="harga">Rp 35.000</span>
-              <button class="tombol tombol-utama" onclick="beliItem('Simulasi Warung Kopi Malam', 'Game', 'Rp 35.000')">Beli Game</button>
+            <h3 class="h6 fw-bold">Simulasi Warung Kopi Malam</h3>
+            <p class="small text-secondary">Kelola kedai kopi kecil, racik minuman, dan dengarkan cerita pelanggan.</p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <button type="button" class="badge rounded-pill tag-genre" data-genre="simulasi">#Simulasi</button>
+              <button type="button" class="badge rounded-pill tag-genre" data-genre="santai">#Santai</button>
+            </div>
+            <div class="mt-auto pt-3 border-top border-secondary-subtle d-flex justify-content-between align-items-center">
+              <span class="fw-bold small">Rp 35.000</span>
+              <button class="btn btn-sm tombol-utama" onclick="beliItem('Simulasi Warung Kopi Malam', 'Game', 'Rp 35.000')">Beli Game</button>
             </div>
           </div>
         </article>
+      </div>
 
-        <article class="kartu item-filter" data-kategori="demo" data-judul="jakarta midnight drift">
-          <img src="img/jakarta drift.jpg" alt="Neon Drift">
-          <div class="isi-kartu">
-            <div class="atas-kartu">
-              <span class="tag-platform tag-demo">Versi Demo</span>
+      <div class="col-md-6 col-lg-3 item-filter" data-kategori="demo" data-genre="balap aksi" data-judul="jakarta midnight drift">
+        <article class="card h-100 kartu">
+          <img src="img/jakarta drift.jpg" class="card-img-top" alt="Neon Drift">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small tag-platform tag-demo">Versi Demo</span>
               <button class="tombol-wishlist" onclick="toggleWishlist(this, 'Jakarta Midnight Drift')" title="Wishlist">&#9825;</button>
             </div>
-            <h3>Jakarta Midnight Drift</h3>
-            <p>Uji coba 2 lintasan balap malam dengan mobil modifikasi lokal.</p>
-            <div class="bawah-kartu">
-              <span class="harga gratis">Gratis</span>
-              <button class="tombol tombol-sekunder" onclick="unduhItem('Jakarta Midnight Drift (Demo)', 'Demo Game')">Unduh Demo</button>
+            <h3 class="h6 fw-bold">Jakarta Midnight Drift</h3>
+            <p class="small text-secondary">Uji coba 2 lintasan balap malam dengan mobil modifikasi lokal.</p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <button type="button" class="badge rounded-pill tag-genre" data-genre="balap">#Balap</button>
+              <button type="button" class="badge rounded-pill tag-genre" data-genre="aksi">#Aksi</button>
+            </div>
+            <div class="mt-auto pt-3 border-top border-secondary-subtle d-flex justify-content-between align-items-center">
+              <span class="fw-bold small harga gratis">Gratis</span>
+              <button class="btn btn-sm tombol-sekunder" onclick="unduhItem('Jakarta Midnight Drift (Demo)', 'Demo Game')">Unduh Demo</button>
             </div>
           </div>
         </article>
       </div>
-    </section>
+    </div>
+
+    <p class="kotak-info rounded-3 p-4 text-center text-secondary mx-auto mt-4 d-none" id="pesanKosongToko" style="max-width: 560px;">
+      Tidak ada game yang cocok dengan tag genre atau kata kunci tersebut.
+    </p>
   </main>
 
-  <footer class="kaki-web">
-    <div class="wadah">
-      <div class="grid-footer">
-        <div class="kolom-footer">
-          <h3>Navigasi</h3>
-          <ul>
-            <li><a href="Dashboard.html">Berita &amp; Beranda</a></li>
-            <li><a href="TokoGame.html">Toko Game</a></li>
-            <li><a href="Event.html">Event &amp; Game Jam</a></li>
-            <li><a href="PasarAset.html">Pasar Aset</a></li>
+  <footer class="kaki-web border-top pt-5 pb-4 mt-auto text-secondary small">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-md-4 kolom-footer">
+          <h3 class="h6 text-uppercase text-white fw-bold mb-3">Navigasi</h3>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="Dashboard.html" class="text-decoration-none text-secondary">Berita &amp; Beranda</a></li>
+            <li><a href="TokoGame.html" class="text-decoration-none text-secondary">Toko Game</a></li>
+            <li><a href="Event.html" class="text-decoration-none text-secondary">Event &amp; Game Jam</a></li>
+            <li><a href="PasarAset.html" class="text-decoration-none text-secondary">Pasar Aset</a></li>
           </ul>
         </div>
-
-        <div class="kolom-footer">
-          <h3>Komunitas</h3>
-          <ul>
-            <li><a href="DevHub.html">Dev Hub</a></li>
-            <li><a href="HistoryPembelianUser.html">History Pembelian</a></li>
-            <li><a href="Dashboard.html#diskusi">Forum Diskusi <span class="badge-footer">2k+ member</span></a></li>
-            <li><a href="Event.html">IndieArc Jam #12</a></li>
+        <div class="col-md-4 kolom-footer">
+          <h3 class="h6 text-uppercase text-white fw-bold mb-3">Komunitas</h3>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="DevHub.html" class="text-decoration-none text-secondary">Dev Hub</a></li>
+            <li><a href="HistoryPembelianUser.html" class="text-decoration-none text-secondary">History Pembelian</a></li>
+            <li><a href="Dashboard.html#diskusi" class="text-decoration-none text-secondary">Forum Diskusi <span class="badge bg-secondary ms-1">2k+ member</span></a></li>
+            <li><a href="Event.html" class="text-decoration-none text-secondary">IndieArc Jam #12</a></li>
           </ul>
-        </div>
-
-        <div class="kolom-footer">
-          <h3>Proyek &amp; Repository (Dummy)</h3>
-          <div class="grup-supporter">
-            <div>
-              <span class="sub-footer">Tim Kontributor</span>
-              <div class="baris-avatar">
-                <span class="avatar-bulat" title="Raka Pratama (Dummy)">RP</span>
-                <span class="avatar-bulat avatar-aksen" title="Dina Lestari (Dummy)">DL</span>
-                <span class="avatar-bulat avatar-gelap" title="Tim IndieArc Demo">IA</span>
-              </div>
-            </div>
-            <div>
-              <span class="sub-footer">Source Code</span>
-              <!-- Tautan repository dummy (bukan data asli) dengan ikon inline SVG -->
-              <a href="#repository-dummy" onclick="alert('Repository Dummy: github.com/indiearc-demo/project-web-dummy'); return false;" class="tombol-github" title="Tautan repository dummy">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                <span>GitHub Demo</span>
-              </a>
-            </div>
-          </div>
         </div>
       </div>
-
-      <div class="bawah-footer">
-        <p>Copyright &copy; 2026 IndieArc Demo. Kontak dummy: halo@indiearc-demo.test &bull; Proyek Simulasi Desain Web.</p>
+      <div class="border-top border-secondary-subtle pt-3 text-center">
+        <p class="mb-0">Copyright &copy; 2026 IndieArc Demo. Kontak dummy: halo@indiearc-demo.test &bull; Proyek Simulasi Desain Web.</p>
       </div>
     </div>
   </footer>
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

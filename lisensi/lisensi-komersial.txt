@@ -1,0 +1,20 @@
+============================================================
+LISENSI KOMERSIAL STANDAR INDIEARC (ROYALTY-FREE)
+Versi 1.0 - Berlaku untuk Aset Berbayar di Pasar Aset IndieArc
+============================================================
+
+1. HAK PENGGUNAAN YANG DIBERIKAN
+   - Boleh digunakan untuk proyek game pribadi, edukasi, maupun komersial tanpa batas jumlah rilis.
+   - Bebas royalti (Royalty-Free): tidak ada potongan pendapatan setelah pembelian satu kali.
+   - Boleh dimodifikasi, diedit, dikonversi format, dan digabungkan ke dalam engine game (Godot, Unity, Unreal, dll.).
+
+2. BATASAN & LARANGAN
+   - DILARANG menjual ulang, menyewakan, atau membagikan ulang file mentah aset secara terpisah (sebagai paket aset baru).
+   - DILARANG mengklaim diri sebagai pencipta asli aset mentah.
+   - Lisensi berlaku untuk 1 akun Developer / 1 studio pembeli dan tidak dapat dipindahtangankan.
+
+3. ATRIBUSI (KREDIT)
+   - Atribusi kepada pembuat aset tidak wajib untuk lisensi komersial, namun sangat dianjurkan di halaman kredit game.
+
+4. CATATAN SIMULASI
+   - Dokumen lisensi ini merupakan standar simulasi untuk proyek web statis IndieArc Demo.

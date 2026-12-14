@@ -4,111 +4,108 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dev Hub - IndieArc</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="Style.css">
-  <!-- CSS Internal: pengaturan khusus halaman Dev Hub (siap diubah cepat jika diminta uji perubahan saat presentasi) -->
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    .tabel-data tbody tr:hover {
-      background-color: #202735;
-    }
-    .kartu-stat {
-      transition: border-color 0.2s ease;
-    }
-    .kartu-stat:hover {
-      border-color: var(--aksen);
-    }
-  </style>
 </head>
-<body>
-
-  <header class="kepala-web">
-    <div class="wadah baris-nav">
-      <a href="Dashboard.html" class="logo">Indie<span>Arc</span></a>
-      <!-- ID btnMenu: tombol hamburger untuk buka/tutup menu navigasi di layar mobile/tablet (script.js) -->
-      <button class="tombol-menu" id="btnMenu" aria-label="Buka Menu">&#9776;</button>
-      <!-- ID menuNav: daftar menu navigasi utama yang menerima class "buka" saat tombol menu diklik -->
-      <nav class="menu-nav" id="menuNav">
-        <a href="Dashboard.html">Berita</a>
-        <a href="TokoGame.html">Toko Game</a>
-        <a href="Event.html">Event &amp; Jam</a>
-        <a href="PasarAset.html">Pasar Aset</a>
-        <!-- ID linkDevHub: tautan Dev Hub yang otomatis diberi class "terkunci" jika bukan akun Developer aktif -->
-        <a href="DevHub.html" class="aktif" id="linkDevHub">Dev Hub</a>
-        <a href="HistoryPembelianUser.html">History</a>
-      </nav>
-      <div class="area-akun">
-        <!-- ID btnMode: badge status akun di navbar; diklik untuk login atau beralih mode User/Developer -->
-        <button class="badge-mode" id="btnMode" title="Status Akun">Belum Login</button>
-        <!-- ID linkAuth: tombol Login/Logout dinamis yang teks dan aksinya diatur otomatis oleh script.js -->
-        <a href="index.html" class="tombol tombol-kecil tombol-sekunder" id="linkAuth">Login</a>
+<body class="d-flex flex-column min-vh-100">
+  <header class="navbar navbar-expand-lg navbar-dark sticky-top border-bottom kepala-web">
+    <div class="container">
+      <a href="Dashboard.html" class="navbar-brand fw-bold logo">Indie<span>Arc</span></a>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button class="btn btn-sm rounded-pill badge-mode" id="btnMode" title="Status Akun">Belum Login</button>
+        <a href="Index.html" class="btn btn-sm tombol-sekunder" id="linkAuth">Login</a>
+        <button class="navbar-toggler" type="button" id="btnMenu" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-label="Buka Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
       </div>
+      <nav class="collapse navbar-collapse menu-nav order-lg-2" id="menuNav">
+        <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a href="Dashboard.html" class="nav-link">Berita</a></li>
+        <li class="nav-item"><a href="TokoGame.html" class="nav-link">Toko Game</a></li>
+        <li class="nav-item"><a href="Event.html" class="nav-link">Event &amp; Jam</a></li>
+        <li class="nav-item"><a href="PasarAset.html" class="nav-link">Pasar Aset</a></li>
+        <li class="nav-item"><a href="DevHub.html" class="nav-link aktif" id="linkDevHub">Dev Hub</a></li>
+        <li class="nav-item"><a href="HistoryPembelianUser.html" class="nav-link">History</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <main class="wadah">
-    <!-- ID pesanBukanDev: kotak peringatan yang tampil saat pengunjung bukan Developer aktif -->
-    <section class="kotak-info tengah-pesan" id="pesanBukanDev" style="display: none;">
-      <!-- ID judulAksesDev: judul peringatan akses yang teksnya disesuaikan status login oleh script.js -->
-      <h2 id="judulAksesDev">Halaman Khusus Developer</h2>
-      <!-- ID deskripsiAksesDev: teks penjelasan alasan akses ditolak sesuai kondisi sesi akun -->
-      <p id="deskripsiAksesDev">Anda belum login. Silakan login menggunakan akun Developer untuk membuka halaman ini.</p>
-      <div class="grup-aksi tengah-tombol">
-        <a href="index.html" class="tombol tombol-utama">Login Sekarang</a>
-        <a href="Register.html" class="tombol tombol-sekunder">Daftar Akun</a>
+  <main class="container py-4">
+    <section class="kotak-info rounded-3 p-4 text-center mx-auto my-5 d-none" id="pesanBukanDev" style="max-width: 560px;">
+      <h2 class="h4 fw-bold" id="judulAksesDev">Halaman Khusus Developer</h2>
+      <p class="text-secondary small my-3" id="deskripsiAksesDev">Anda belum login. Silakan login menggunakan akun Developer untuk membuka halaman ini.</p>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="Index.html" class="btn tombol-utama">Login Sekarang</a>
+        <a href="Register.html" class="btn tombol-sekunder">Daftar Akun</a>
       </div>
     </section>
 
-    <!-- ID kontenDevHub: isi utama Dashboard Developer; hanya tampil jika login & mode Developer aktif -->
-    <section class="bagian" id="kontenDevHub" style="display: none;">
-      <div class="baris-judul-history">
-        <div class="judul-bagian">
-          <!-- ID namaStudioDev: menampilkan username Developer yang sedang login dari localStorage -->
-          <h1>Dashboard Developer (<span id="namaStudioDev">Developer</span>)</h1>
-          <p>Kelola game, lihat jumlah pemain aktif, dan cek pendapatan.</p>
+    <section class="d-none" id="kontenDevHub">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Dashboard Developer (<span id="namaStudioDev">Developer</span>)</h1>
+          <p class="text-secondary small mb-0">Kelola game, lihat jumlah pemain aktif, dan cek pendapatan.</p>
         </div>
-        <!-- ID btnTarikSaldo: tombol simulasi penarikan saldo pendapatan Developer -->
-        <button class="tombol tombol-utama" id="btnTarikSaldo">Tarik Saldo</button>
+        <button class="btn tombol-utama" id="btnTarikSaldo">Tarik Saldo</button>
       </div>
 
-      <div class="grid-statistik">
-        <article class="kartu-stat">
-          <span class="label-stat">Pemain Aktif Hari Ini</span>
-          <strong class="angka-stat">1.420 Pemain</strong>
-        </article>
-        <article class="kartu-stat">
-          <span class="label-stat">Total Game Terjual</span>
-          <strong class="angka-stat">3.850 Kopi</strong>
-        </article>
-        <article class="kartu-stat">
-          <span class="label-stat">Pendapatan Bersih</span>
-          <!-- ID saldoDev: menampilkan nominal saldo pendapatan yang berubah menjadi "Rp 0" setelah ditarik -->
-          <strong class="angka-stat teks-hijau" id="saldoDev">Rp 48.250.000</strong>
-        </article>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <article class="kartu-stat rounded-3 p-3">
+            <span class="d-block small text-secondary mb-1">Pemain Aktif Hari Ini</span>
+            <strong class="fs-4">1.420 Pemain</strong>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="kartu-stat rounded-3 p-3">
+            <span class="d-block small text-secondary mb-1">Total Game Terjual</span>
+            <strong class="fs-4">3.850 Kopi</strong>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="kartu-stat rounded-3 p-3">
+            <span class="d-block small text-secondary mb-1">Pendapatan Bersih</span>
+            <strong class="fs-4 teks-hijau" id="saldoDev">Rp 48.250.000</strong>
+          </article>
+        </div>
       </div>
 
-      <article class="kotak-info">
-        <h2 class="sub-judul-nol">Tambah Game Baru</h2>
-        <p class="teks-redup">Masukkan detail game atau demo yang ingin dirilis.</p>
-        <!-- ID formPublishGame: form tambah game baru yang menyisipkan baris baru ke #tabelGameDev -->
-        <form class="form-upload-game" id="formPublishGame">
-          <!-- ID judulGameBaru: input judul game baru pada form rilis game -->
-          <input type="text" id="judulGameBaru" placeholder="Judul Game" required>
-          <!-- ID jenisRilisBaru: dropdown pilihan jenis rilis (Full Game / Demo Gratis) -->
-          <select id="jenisRilisBaru">
-            <option value="Full Game">Full Game</option>
-            <option value="Demo Gratis">Demo Gratis</option>
-          </select>
-          <!-- ID hargaGameBaru: input harga game baru pada form rilis game -->
-          <input type="text" id="hargaGameBaru" placeholder="Harga (misal: Rp 45.000)" required>
-          <button type="submit" class="tombol tombol-utama">Rilis Game</button>
+      <article class="kotak-info rounded-3 p-4 mb-4">
+        <h2 class="h5 fw-bold mb-1">Tambah Game Baru</h2>
+        <p class="text-secondary small">Masukkan detail game atau demo yang ingin dirilis.</p>
+        <form class="row g-2 mt-2" id="formPublishGame">
+          <div class="col-md-4">
+            <input type="text" id="judulGameBaru" class="form-control" placeholder="Judul Game" required>
+          </div>
+          <div class="col-md-2">
+            <select id="genreGameBaru" class="form-select">
+              <option value="RPG">#RPG</option>
+              <option value="Aksi">#Aksi</option>
+              <option value="Petualangan">#Petualangan</option>
+              <option value="Simulasi">#Simulasi</option>
+              <option value="Santai">#Santai</option>
+              <option value="Balap">#Balap</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select id="jenisRilisBaru" class="form-select">
+              <option value="Full Game">Full Game</option>
+              <option value="Demo Gratis">Demo Gratis</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <input type="text" id="hargaGameBaru" class="form-control" placeholder="Harga (misal: Rp 45.000)" required>
+          </div>
+          <div class="col-md-2">
+            <button type="submit" class="btn tombol-utama w-100">Rilis Game</button>
+          </div>
         </form>
       </article>
 
-      <h2 class="sub-judul">Daftar Game Anda</h2>
-      <div class="tabel-wrap">
-        <table class="tabel-data">
+      <h2 class="h5 fw-bold mt-4 mb-3">Daftar Game Anda</h2>
+      <div class="table-responsive rounded-3 border border-secondary-subtle mb-4">
+        <table class="table table-dark table-hover align-middle mb-0">
           <thead>
             <tr>
               <th>Judul Game</th>
@@ -119,19 +116,18 @@
               <th>Pendapatan</th>
             </tr>
           </thead>
-          <!-- ID tabelGameDev: badan tabel daftar game; baris game baru ditambahkan ke sini oleh script.js -->
           <tbody id="tabelGameDev">
             <tr>
-              <td><strong>Nusantara Quest: Reborn</strong></td>
-              <td><button class="badge-aktif tombol-status" onclick="ubahStatusGame(this)">Tayang</button></td>
+              <td><strong>Nusantara Quest: Reborn</strong> <span class="badge rounded-pill tag-genre ms-1">#RPG</span></td>
+              <td><button class="badge badge-aktif tombol-status" onclick="ubahStatusGame(this)">Tayang</button></td>
               <td>Rp 50.000</td>
               <td>920 orang</td>
               <td>2.100 pembeli</td>
               <td>Rp 48.250.000</td>
             </tr>
             <tr>
-              <td><strong>Pixel Runner 2D</strong></td>
-              <td><button class="badge-aktif tombol-status" onclick="ubahStatusGame(this)">Tayang</button></td>
+              <td><strong>Pixel Runner 2D</strong> <span class="badge rounded-pill tag-genre ms-1">#Aksi</span></td>
+              <td><button class="badge badge-aktif tombol-status" onclick="ubahStatusGame(this)">Tayang</button></td>
               <td>Gratis</td>
               <td>500 orang</td>
               <td>1.750 unduhan</td>
@@ -141,9 +137,28 @@
         </table>
       </div>
 
-      <h2 class="sub-judul">Aktivitas Pembeli Terbaru</h2>
-      <div class="tabel-wrap">
-        <table class="tabel-data">
+      <h2 class="h5 fw-bold mt-4 mb-3">Event Developer yang Anda Ikuti</h2>
+      <div class="table-responsive rounded-3 border border-secondary-subtle mb-4">
+        <table class="table table-dark table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Nama Event</th>
+              <th>Kategori Akses</th>
+              <th>Tanggal Daftar</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tabelEventDev">
+            <tr>
+              <td colspan="4" class="text-secondary">Belum ada event Developer yang didaftarkan. Daftar lewat halaman Event &amp; Jam.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="h5 fw-bold mt-4 mb-3">Aktivitas Pembeli Terbaru</h2>
+      <div class="table-responsive rounded-3 border border-secondary-subtle">
+        <table class="table table-dark table-hover align-middle mb-0">
           <thead>
             <tr>
               <th>Username</th>
@@ -177,60 +192,34 @@
     </section>
   </main>
 
-  <footer class="kaki-web">
-    <div class="wadah">
-      <div class="grid-footer">
-        <div class="kolom-footer">
-          <h3>Navigasi</h3>
-          <ul>
-            <li><a href="Dashboard.html">Berita &amp; Beranda</a></li>
-            <li><a href="TokoGame.html">Toko Game</a></li>
-            <li><a href="Event.html">Event &amp; Game Jam</a></li>
-            <li><a href="PasarAset.html">Pasar Aset</a></li>
+  <footer class="kaki-web border-top pt-5 pb-4 mt-auto text-secondary small">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-md-4 kolom-footer">
+          <h3 class="h6 text-uppercase text-white fw-bold mb-3">Navigasi</h3>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="Dashboard.html" class="text-decoration-none text-secondary">Berita &amp; Beranda</a></li>
+            <li><a href="TokoGame.html" class="text-decoration-none text-secondary">Toko Game</a></li>
+            <li><a href="Event.html" class="text-decoration-none text-secondary">Event &amp; Game Jam</a></li>
+            <li><a href="PasarAset.html" class="text-decoration-none text-secondary">Pasar Aset</a></li>
           </ul>
         </div>
-
-        <div class="kolom-footer">
-          <h3>Komunitas</h3>
-          <ul>
-            <li><a href="DevHub.html">Dev Hub</a></li>
-            <li><a href="HistoryPembelianUser.html">History Pembelian</a></li>
-            <li><a href="Dashboard.html#diskusi">Forum Diskusi <span class="badge-footer">2k+ member</span></a></li>
-            <li><a href="Event.html">IndieArc Jam #12</a></li>
+        <div class="col-md-4 kolom-footer">
+          <h3 class="h6 text-uppercase text-white fw-bold mb-3">Komunitas</h3>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="DevHub.html" class="text-decoration-none text-secondary">Dev Hub</a></li>
+            <li><a href="HistoryPembelianUser.html" class="text-decoration-none text-secondary">History Pembelian</a></li>
+            <li><a href="Dashboard.html#diskusi" class="text-decoration-none text-secondary">Forum Diskusi <span class="badge bg-secondary ms-1">2k+ member</span></a></li>
+            <li><a href="Event.html" class="text-decoration-none text-secondary">IndieArc Jam #12</a></li>
           </ul>
-        </div>
-
-        <div class="kolom-footer">
-          <h3>Proyek &amp; Repository (Dummy)</h3>
-          <div class="grup-supporter">
-            <div>
-              <span class="sub-footer">Tim Kontributor</span>
-              <div class="baris-avatar">
-                <span class="avatar-bulat" title="Raka Pratama (Dummy)">RP</span>
-                <span class="avatar-bulat avatar-aksen" title="Dina Lestari (Dummy)">DL</span>
-                <span class="avatar-bulat avatar-gelap" title="Tim IndieArc Demo">IA</span>
-              </div>
-            </div>
-            <div>
-              <span class="sub-footer">Source Code</span>
-              <!-- Tautan repository dummy (bukan data asli) dengan ikon inline SVG -->
-              <a href="#repository-dummy" onclick="alert('Repository Dummy: github.com/indiearc-demo/project-web-dummy'); return false;" class="tombol-github" title="Tautan repository dummy">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                <span>GitHub Demo</span>
-              </a>
-            </div>
-          </div>
         </div>
       </div>
-
-      <div class="bawah-footer">
-        <p>Copyright &copy; 2026 IndieArc Demo. Kontak dummy: halo@indiearc-demo.test &bull; Proyek Simulasi Desain Web.</p>
+      <div class="border-top border-secondary-subtle pt-3 text-center">
+        <p class="mb-0">Copyright &copy; 2026 IndieArc Demo. Kontak dummy: halo@indiearc-demo.test &bull; Proyek Simulasi Desain Web.</p>
       </div>
     </div>
   </footer>
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
