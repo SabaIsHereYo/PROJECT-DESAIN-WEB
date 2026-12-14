@@ -205,17 +205,21 @@ if (btnTutupBerita && modalBerita) {
 // tombol suka berita (Dashboard.html)
 const btnLikeBerita = document.getElementById('btnLikeBerita');
 const jumlahLike = document.getElementById('jumlahLike');
+const ikonHatiBerita = document.getElementById('ikonHatiBerita');
 let sudahLike = false;
+
 if (btnLikeBerita && jumlahLike) {
   btnLikeBerita.addEventListener('click', function () {
     let angka = parseInt(jumlahLike.textContent, 10);
     if (!sudahLike) {
       jumlahLike.textContent = angka + 1;
       btnLikeBerita.classList.add('tombol-utama');
+      if (ikonHatiBerita) ikonHatiBerita.classList.add('hati-aktif');
       sudahLike = true;
     } else {
       jumlahLike.textContent = angka - 1;
       btnLikeBerita.classList.remove('tombol-utama');
+      if (ikonHatiBerita) ikonHatiBerita.classList.remove('hati-aktif');
       sudahLike = false;
     }
   });

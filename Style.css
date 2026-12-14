@@ -655,6 +655,16 @@ main {
   cursor: pointer;
 }
 
+#ikonHatiBerita {
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+#ikonHatiBerita.hati-aktif {
+  color: #f43f5e;
+  transform: scale(1.15);
+}
+
 .isi-modal p {
   font-size: 0.92rem;
   color: var(--redup);
