@@ -73,6 +73,6 @@ IndieArc dirancang sebagai prototipe website berbasis HTML dan CSS yang menginte
 * 🗝️ **Lupa Password:** Menambahkan Fitur Lupa Password
 * 🗑️ **Menghapus Reset Transaksi:** Menghapus fitur Reset Transaksi di halaman Histori
 * 📁 **Mengahpus repositori dan kontrobutor:** secara sederhana tidak perlu
-* 🐞 **Bugfixed:** Memperbaiki dan Merapihkan beberapa fitur dan halaman (lagi).
+* 🐞 **Bugfixed:** Memperbaiki dan Merapihkan beberapa fitur dan halaman (lagi)
 
 ---
