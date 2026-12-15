@@ -16,7 +16,11 @@
 
 ## 🚀 Apa itu IndieArc?
 
-IndieArc dirancang sebagai prototipe website berbasis HTML dan CSS yang mengintegrasikan beberapa kebutuhan dalam ekosistem game indie. Fitur-fitur utamanya dikelompokkan ke dalam empat bagian, yaitu portal berita dan toko game, pusat acara dan Game Jam, pasar aset game, serta dashboard pengembang dan riwayat transaksi.
+IndieArc adalah prototipe platform yang dirancang untuk mendukung ekosistem game indie dalam satu tempat. Platform ini menghubungkan pemain yang ingin menemukan game dan mengikuti perkembangan komunitas dengan developer yang ingin memperkenalkan karya serta memantau aktivitas mereka.
+
+Konten dan fitur IndieArc disusun dalam empat bagian utama: portal berita dan toko game untuk menemukan informasi maupun produk game, pusat acara dan Game Jam untuk menjelajahi kegiatan komunitas, pasar aset game untuk menemukan aset dengan pilihan lisensi yang beragam, serta dashboard pengembang dan riwayat transaksi untuk melihat informasi publikasi dan aktivitas pembelian.
+
+Proyek ini dibuat sebagai prototipe antarmuka website menggunakan HTML, CSS, dan JavaScript. Fokusnya adalah menyajikan pengalaman yang mudah dijelajahi melalui tampilan bertema game, navigasi yang jelas, dan tata letak yang responsif. IndieArc menjadi gambaran awal tentang bagaimana kebutuhan pemain, kreator, dan komunitas game indie dapat dipertemukan dalam sebuah platform.
 
 ---
 
